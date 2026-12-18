@@ -44,7 +44,7 @@ Bedrock players appear in your world with a `.` before their gamertag (for examp
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.4 or 26.4.1, and [Fabric API](https://modrinth.com/mod/fabric-api). Fabulously Optimized works too.
-2. Put `MultiCrossPlay-x.y.z.jar` in your `mods` folder. **Do not add Geyser or Floodgate**: they are already inside, patched for 26.4.
+2. Download [`MultiCrossPlay-1.0.0+mc26.4.jar`](releases/MultiCrossPlay-1.0.0+mc26.4.jar) (SHA-256 in [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt)) and put it in your `mods` folder. **Do not add Geyser or Floodgate**: they are already inside, patched for 26.4.
 3. Start the game, open a world, press **Esc → Open to LAN**.
 4. The first time, link your Xbox account (a Microsoft code page, once). That's it, forever.
 
