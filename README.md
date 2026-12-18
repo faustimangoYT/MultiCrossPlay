@@ -45,6 +45,7 @@ Your world is a real Java world, run by Java. Bedrock players play it **by Java'
 - The Java attack cooldown, shown on their crosshair.
 - No Bedrock-only advantages: scaffolding-style bridging is off.
 - Building above the Nether roof works, like on Java.
+- Any Bedrock emote swaps main hand and off hand, like Java's F key.
 - **Xbox achievements keep unlocking** for Bedrock players. Players who join in Creative get no achievements, as in Bedrock itself.
 
 Bedrock players appear in your world with a `.` before their gamertag (for example `.SteveOnSwitch`), so their name never clashes with a Java account.
@@ -52,7 +53,7 @@ Bedrock players appear in your world with a `.` before their gamertag (for examp
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version. Fabulously Optimized works too.
-2. Download the jar for your Minecraft version from [Releases](https://github.com/faustimangoYT/MultiCrossPlay/releases) (or Modrinth / CurseForge) and put it in your `mods` folder. **Do not add Geyser, Floodgate or ViaFabric**: everything is already inside.
+2. Download the jar for your Minecraft version from the [releases folder](https://github.com/faustimangoYT/multicrossplay/tree/main/releases) (Modrinth and CurseForge pages are in review) and put it in your `mods` folder. **Do not add Geyser, Floodgate or ViaFabric**: everything is already inside.
 
 | Minecraft Java | Jar | How Geyser runs |
 |---|---|---|
@@ -96,7 +97,7 @@ Settings: *World Options → Crossplay (MultiCrossPlay++)…*, [Mod Menu](https:
 
 ## Dedicated servers
 
-MultiCrossPlay++ also runs on a Fabric server: drop the jar in the server's `mods` folder (on Aternos: *Mods* tab, search "MultiCrossPlay++") and the server accepts Bedrock players, with Geyser and Floodgate already inside. The admin's own Geyser config is respected (`config/Geyser-Fabric/config.yml` on 26.4, `config/multicrossplay/geyser/config.yml` on the other versions, where Geyser always connects to the server itself); MultiCrossPlay++ only forces privacy settings and keeps Xbox achievements on for Bedrock players (switch `bedrockAchievements` in `config/multicrossplay.json`). For direct-IP joins set `transport: both` in Geyser's config.
+MultiCrossPlay++ also runs on a Fabric server: drop the jar in the server's `mods` folder (on Aternos: *Mods* tab, search "MultiCrossPlay++", once the CurseForge and Modrinth pages are approved) and the server accepts Bedrock players, with Geyser and Floodgate already inside. The admin's own Geyser config is respected (`config/Geyser-Fabric/config.yml` on 26.4, `config/multicrossplay/geyser/config.yml` on the other versions, where Geyser always connects to the server itself); MultiCrossPlay++ only forces privacy settings and keeps Xbox achievements on for Bedrock players (switch `bedrockAchievements` in `config/multicrossplay.json`). For direct-IP joins set `transport: both` in Geyser's config.
 
 Optionally, the server can show itself in the Friends tab 24/7 with an Xbox account of its own (create a free one, for example named after the server, and have players add it as a friend). An operator links it once:
 
@@ -110,11 +111,15 @@ Optionally, the server can show itself in the Friends tab 24/7 with an Xbox acco
 
 **My friends don't see me.** Check that the Xbox link worked (settings show *Linked as …*). Your Xbox privacy must allow friends to see your presence and join your games.
 
+**Friends on another network can't connect.** MultiCrossPlay++ asks your router to open one WebRTC port (UDP 19133 by default) with UPnP. If UPnP is off in your router, or your internet provider uses CGNAT, the connection can fail: turn on UPnP or forward that UDP port. There is no relay server.
+
+**Do my friends need a subscription?** No Realms. On consoles they need what Minecraft already requires for any online play: Xbox Game Pass Essential on Xbox, PlayStation Plus on PlayStation, Nintendo Switch Online on Switch. Phones, tablets and Windows need none.
+
 **Can people outside my house join without being my friends?** No. Only through the Friends tab, which Xbox restricts to your friends.
 
 **Does it work with Fabulously Optimized?** Yes. It was built against FO 16 for 26.4, and needs nothing beyond Fabric API on every version.
 
-**My Bedrock friend has a newer Bedrock version than the mod supports.** Bedrock updates on its own; when Mojang releases a new Bedrock protocol, a MultiCrossPlay++ update with the matching Geyser is needed. Check Releases.
+**My Bedrock friend has a newer Bedrock version than the mod supports.** Bedrock updates on its own; when Mojang releases a new Bedrock protocol, a MultiCrossPlay++ update with the matching Geyser is needed. Check the [releases folder](https://github.com/faustimangoYT/multicrossplay/tree/main/releases).
 
 **Java friends?** Java players join your world the vanilla way (LAN on the same network).
 
