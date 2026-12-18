@@ -3,7 +3,7 @@
   "id": "multicrossplay",
   "version": "${version}",
   "name": "MultiCrossPlay++",
-  "description": "Java and Bedrock in the same world: open your singleplayer world in one click and friends on Xbox, PlayStation, Nintendo Switch, phones, tablets and Windows join it from their Bedrock Friends tab, playing the Java world by Java's rules. Bundles Geyser, Floodgate and a minimal MCXboxBroadcast core. Not an official Minecraft product.",
+  "description": "Java and Bedrock in the same world: open your singleplayer world in one click and friends on Xbox, PlayStation, Nintendo Switch, phones, tablets and Windows join it from their Bedrock Friends tab, playing the Java world by Java's rules. Bundles Geyser, Floodgate (and ViaFabric on versions before 26.4) and a minimal MCXboxBroadcast core. Not an official Minecraft product.",
   "authors": [
     "faustimangoYT"
   ],
@@ -11,7 +11,8 @@
     "GeyserMC (Geyser, Floodgate)",
     "rtm516 and contributors (MCXboxBroadcast)",
     "CloudburstMC (Bedrock protocol, NetherNet)",
-    "RaphiMC (MinecraftAuth)"
+    "RaphiMC (MinecraftAuth)",
+    "ViaVersion team (ViaFabric, ViaVersion)"
   ],
   "contact": {
     "homepage": "https://github.com/faustimangoYT/MultiCrossPlay",
@@ -41,14 +42,8 @@
       "environment": "client"
     }
   ],
-  "depends": {
-    "fabricloader": ">=${loader_version}",
-    "fabric-api": "*",
-    "minecraft": "${minecraft_range}",
-    "java": ">=25",
-    "geyser-fabric": "2.12.2-mcp.1",
-    "floodgate": "2.2.8-mcp.1"
-  },
+  "depends": ${depends},
+  "breaks": ${breaks},
   "suggests": {
     "modmenu": "*"
   },

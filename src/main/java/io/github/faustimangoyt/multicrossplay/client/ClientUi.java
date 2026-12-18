@@ -39,7 +39,7 @@ public final class ClientUi {
         mc.execute(() -> {
             if (mc.player != null) {
                 Component full = prefix().append(message);
-                mc.gui.hud.getChat().addClientSystemMessage(full);
+                Mc.message(mc, full);
                 mc.getNarrator().saySystemQueued(message);
             }
         });
@@ -47,11 +47,11 @@ public final class ClientUi {
 
     public static void toast(Component title, Component message) {
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> SystemToast.addOrUpdate(mc.gui.toastManager(), TOAST, title, message));
+        mc.execute(() -> SystemToast.addOrUpdate(Mc.toasts(mc), TOAST, title, message));
     }
 
     public static void joinToast(Component title, Component message) {
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> SystemToast.add(mc.gui.toastManager(), JOIN_TOAST, title, message));
+        mc.execute(() -> SystemToast.add(Mc.toasts(mc), JOIN_TOAST, title, message));
     }
 }

@@ -1,5 +1,5 @@
 diff --git a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java
-index c99c180..aef71d5 100644
+index c99c180a..aef71d5a 100644
 --- a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java
 +++ b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java
 @@ -91,13 +91,26 @@ public abstract class GeyserModBootstrap implements GeyserBootstrap {
@@ -74,7 +74,7 @@ index c99c180..aef71d5 100644
          if (geyserInjector != null) {
 diff --git a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModHooks.java b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModHooks.java
 new file mode 100644
-index 0000000..d61edc1
+index 00000000..d61edc1b
 --- /dev/null
 +++ b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModHooks.java
 @@ -0,0 +1,61 @@
@@ -140,7 +140,7 @@ index 0000000..d61edc1
 +    }
 +}
 diff --git a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java
-index a14b0a6..dfe8d1a 100644
+index a14b0a6e..dfe8d1aa 100644
 --- a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java
 +++ b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java
 @@ -32,6 +32,7 @@ import net.minecraft.server.MinecraftServer;
@@ -181,7 +181,7 @@ index a14b0a6..dfe8d1a 100644
      public int geyser$getServerPort() {
          return this.publishedPort;
 diff --git a/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java b/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java
-index 6f2eeb9..fb3132d 100644
+index 6f2eeb9c..fb3132dc 100644
 --- a/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java
 +++ b/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java
 @@ -183,7 +183,7 @@ public final class ConfigLoader {
@@ -195,7 +195,7 @@ index 6f2eeb9..fb3132d 100644
          if (transformer != null) {
 diff --git a/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfigOverrides.java b/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfigOverrides.java
 new file mode 100644
-index 0000000..62b14ce
+index 00000000..62b14ce5
 --- /dev/null
 +++ b/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfigOverrides.java
 @@ -0,0 +1,92 @@
@@ -292,7 +292,7 @@ index 0000000..62b14ce
 +    }
 +}
 diff --git a/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java b/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java
-index 02c016b..856d780 100644
+index 02c016b7..856d780a 100644
 --- a/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java
 +++ b/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java
 @@ -31,6 +31,7 @@ import net.kyori.adventure.key.Key;
@@ -322,7 +322,7 @@ index 02c016b..856d780 100644
              });
 diff --git a/core/src/main/java/org/geysermc/geyser/network/JavaProtocolCompat.java b/core/src/main/java/org/geysermc/geyser/network/JavaProtocolCompat.java
 new file mode 100644
-index 0000000..1dff8ba
+index 00000000..1dff8ba3
 --- /dev/null
 +++ b/core/src/main/java/org/geysermc/geyser/network/JavaProtocolCompat.java
 @@ -0,0 +1,96 @@
@@ -423,7 +423,7 @@ index 0000000..1dff8ba
 +    }
 +}
 diff --git a/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java b/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java
-index 15966f4..cb5c82b 100644
+index 15966f46..cb5c82b5 100644
 --- a/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java
 +++ b/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java
 @@ -162,6 +162,12 @@ public final class NetherNetServer implements EventRegistrar {
@@ -440,7 +440,7 @@ index 15966f4..cb5c82b 100644
  
      public NetherNetServer(GeyserImpl geyser) {
 diff --git a/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java b/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java
-index df9544c..c668703 100644
+index df9544c8..14dcaf67 100644
 --- a/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java
 +++ b/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java
 @@ -1007,7 +1007,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
@@ -453,7 +453,53 @@ index df9544c..c668703 100644
          upstream.sendPacket(setCommandsEnabledPacket);
  
          UpdateAttributesPacket attributesPacket = new UpdateAttributesPacket();
-@@ -2068,7 +2069,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
+@@ -1188,6 +1189,45 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
+         }).getNow(false);
+     }
+ 
++    /** MultiCrossPlay++: how many times the Java login was retried after Floodgate missed it (see below) */
++    private int floodgateLoginRetries;
++
++    /**
++     * MultiCrossPlay++ patch. Floodgate validates Geyser's signed login data asynchronously, and under load (for
++     * example while another Bedrock player's connection is timing out) it can occasionally miss it: the server then
++     * treats the connection as a Java player and asks for encryption. The data was fine, so the same login is simply
++     * tried again, at most twice, while the Bedrock player still sees the loading screen.
++     *
++     * @return true when a new attempt was scheduled (the failed one must not disconnect the Bedrock player)
++     */
++    public boolean retryFloodgateLogin() {
++        if (closed || protocol == null || floodgateLoginRetries >= 2) {
++            return false;
++        }
++        floodgateLoginRetries++;
++        // Encryption is only requested during the login phase: this connection never got into the game
++        loggedIn = false;
++        String username = protocol.getProfile().getName();
++        if (tickThread != null) {
++            tickThread.cancel(false);
++        }
++        geyser.getLogger().info("Floodgate did not recognize the login of " + bedrockUsername() + "; retrying (" + floodgateLoginRetries + "/2)");
++        tickEventLoop.schedule(() -> {
++            if (closed) {
++                return;
++            }
++            loggingIn = true;
++            protocol = new MinecraftProtocol(username);
++            try {
++                connectDownstream();
++            } catch (Throwable t) {
++                geyser.getLogger().error("Could not retry the Java login of " + bedrockUsername(), t);
++                disconnect(GeyserLocale.getPlayerLocaleString("geyser.network.remote.floodgate_login_error", locale()));
++            }
++        }, 300L * floodgateLoginRetries, TimeUnit.MILLISECONDS);
++        return true;
++    }
++
+     /**
+      * After getting whatever credentials needed, we attempt to join the Java server.
+      */
+@@ -2068,7 +2108,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
          startGamePacket.setLevelGameType(GameType.SURVIVAL);
          startGamePacket.setDifficulty(1);
          startGamePacket.setDefaultSpawn(Vector3i.ZERO);
@@ -465,7 +511,7 @@ index df9544c..c668703 100644
          startGamePacket.setCurrentTick(-1);
          startGamePacket.setEduEditionOffers(0);
          startGamePacket.setEduFeaturesEnabled(false);
-@@ -2078,7 +2082,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
+@@ -2078,7 +2121,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
          startGamePacket.setBroadcastingToLan(true);
          startGamePacket.setPlatformBroadcastMode(GamePublishSetting.PUBLIC);
          startGamePacket.setXblBroadcastMode(GamePublishSetting.PUBLIC);
@@ -475,7 +521,7 @@ index df9544c..c668703 100644
          startGamePacket.setBonusChestEnabled(false);
          startGamePacket.setStartingWithMap(false);
 diff --git a/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java b/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java
-index 8331e71..7e40fe0 100644
+index 8331e710..dbc6cdac 100644
 --- a/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java
 +++ b/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java
 @@ -46,6 +46,7 @@ import org.geysermc.mcprotocollib.network.event.session.PacketSendingEvent;
@@ -497,3 +543,15 @@ index 8331e71..7e40fe0 100644
          }
      }
  
+@@ -168,6 +171,11 @@ public class GeyserSessionAdapter extends SessionAdapter {
+ 
+         String disconnectMessage, customDisconnectMessage = null;
+         Throwable cause = event.getCause();
++        // MultiCrossPlay++: Floodgate occasionally misses a valid login under load; try the same login again first
++        if (cause instanceof UnexpectedEncryptionException && session.remoteServer().authType() == AuthType.FLOODGATE
++                && session.retryFloodgateLogin()) {
++            return;
++        }
+         if (cause instanceof UnexpectedEncryptionException) {
+             if (session.remoteServer().authType() != AuthType.FLOODGATE) {
+                 // Server expects online mode

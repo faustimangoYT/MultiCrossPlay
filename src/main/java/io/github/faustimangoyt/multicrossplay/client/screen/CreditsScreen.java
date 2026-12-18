@@ -10,6 +10,7 @@
  */
 package io.github.faustimangoyt.multicrossplay.client.screen;
 
+import io.github.faustimangoyt.multicrossplay.client.Mc;
 import io.github.faustimangoyt.multicrossplay.MultiCrossPlay;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
@@ -30,7 +31,7 @@ import java.nio.charset.StandardCharsets;
  */
 public final class CreditsScreen extends Screen {
     private final @Nullable Screen parent;
-    private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
+    private HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
     private @Nullable ScrollableLayout scroll;
 
     public CreditsScreen(@Nullable Screen parent) {
@@ -66,7 +67,9 @@ public final class CreditsScreen extends Screen {
         if (scroll != null) {
             scroll.arrangeElements();
             scroll.setMaxHeight(layout.getContentHeight());
+            //? if >=26.1 {
             scroll.setMinHeight(layout.getContentHeight());
+            //?}
         }
         layout.arrangeElements();
         if (scroll != null) {
@@ -76,6 +79,6 @@ public final class CreditsScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        Mc.setScreen(minecraft, parent);
     }
 }

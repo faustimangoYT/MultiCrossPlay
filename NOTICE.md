@@ -16,8 +16,11 @@ with the scripts that rebuild them (`scripts/build-deps.sh`).
 
 | Component | Upstream | License | Modified? |
 |---|---|---|---|
-| Geyser (Fabric), branch `feature/26.4`, shipped as version `2.12.2-mcp.1` | https://github.com/GeyserMC/Geyser | MIT, Copyright (c) 2019-2026 GeyserMC | **Yes**: `patches/geyser/0001-java-26.4-and-26.4.1-in-process-compat.patch` on top of the commit in `patches/geyser/BASE_COMMIT` |
-| Floodgate (Fabric), shipped as version `2.2.8-mcp.1` | https://github.com/GeyserMC/Floodgate-Modded | MIT, Copyright (c) 2021 GeyserMC | No, built from the commit in `patches/FLOODGATE_COMMIT` |
+| Geyser (Fabric), branch `feature/26.4`, shipped as version `2.12.2-mcp.1` (26.4 jar) | https://github.com/GeyserMC/Geyser | MIT, Copyright (c) 2019-2026 GeyserMC | **Yes**: `patches/geyser/0001-java-26.4-and-26.4.1-in-process-compat.patch` on top of the commit in `patches/geyser/BASE_COMMIT` |
+| Geyser core (jar `geyser-core`, mod id `multicrossplay-geyser-core`, version `2.12.2-mcp.1`), in the 1.21.11, 26.1, 26.2 and 26.3 jars | https://github.com/GeyserMC/Geyser | MIT, Copyright (c) 2019-2026 GeyserMC | **Yes**: the patched Geyser above with its Fabric platform layer removed by `scripts/make-geyser-core.py` |
+| Floodgate (Fabric), official builds 2.2.6-b60 (1.21.11), 2.2.6-b63 (26.1), 2.2.6-b67 (26.2), 2.2.7-b69 (26.3) | https://modrinth.com/mod/floodgate | MIT, Copyright (c) 2021 GeyserMC | No |
+| ViaFabric 0.4.22+204-1.14-1.21 (1.21.11) and 0.4.22+203-26.x (26.1, 26.2, 26.3), which bundles ViaVersion | https://github.com/ViaVersion/ViaFabric, https://github.com/ViaVersion/ViaVersion | GPL-3.0, Copyright (C) ViaVersion contributors | No |
+| Floodgate (Fabric), shipped as version `2.2.8-mcp.1` (26.4 jar) | https://github.com/GeyserMC/Floodgate-Modded | MIT, Copyright (c) 2021 GeyserMC | No, built from the commit in `patches/FLOODGATE_COMMIT` |
 
 The `-mcp.1` versions are the upstream builds with only their version stamped, so Fabric Loader can tell them apart
 from official jars. Geyser and Floodgate in turn bundle their own dependencies under their own licenses. Among them,

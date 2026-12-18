@@ -8,12 +8,17 @@ Not an official Minecraft product. Not approved by or associated with Mojang, Mi
 Made possible by:
 
 Geyser - GeyserMC (MIT License)
-  The bridge that lets Bedrock Edition join Java Edition. Bundled, with a small patch for Java 26.4 and 26.4.1.
+  The bridge that lets Bedrock Edition join Java Edition. Bundled, with a small patch (always the newest Geyser,
+  for the latest Bedrock version).
   https://geysermc.org
 
 Floodgate - GeyserMC (MIT License)
   Lets Bedrock players join with their Xbox account, without a Java account.
   https://github.com/GeyserMC/Floodgate-Modded
+
+ViaFabric and ViaVersion - ViaVersion team (GPL-3.0)
+  On Minecraft 1.21.11, 26.1, 26.2 and 26.3: translates between Geyser's Java protocol and this version.
+  https://github.com/ViaVersion/ViaFabric
 
 MCXboxBroadcast - rtm516 and contributors (GPL-3.0)
   Shows the game in the Bedrock Friends tab. Bundled in a minimal mode that never touches your friends list.

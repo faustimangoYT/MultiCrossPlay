@@ -10,6 +10,7 @@
  */
 package io.github.faustimangoyt.multicrossplay.mixin.client;
 
+import io.github.faustimangoyt.multicrossplay.client.Mc;
 import io.github.faustimangoyt.multicrossplay.client.screen.SettingsScreen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -37,7 +38,7 @@ public abstract class WorldOptionsScreenMixin extends Screen {
     @Inject(method = "multiplayerOptions", at = @At("TAIL"))
     private void multicrossplay$addCrossplayButton(LinearLayout layout, IntegratedServer server, CallbackInfo ci) {
         layout.addChild(Button.builder(Component.translatable("multicrossplay.world_options.button"),
-                button -> this.minecraft.gui.setScreen(new SettingsScreen(this)))
+                button -> Mc.setScreen(this.minecraft, new SettingsScreen(this)))
             .width(308)
             .tooltip(Tooltip.create(Component.translatable("multicrossplay.world_options.button.tooltip")))
             .build());

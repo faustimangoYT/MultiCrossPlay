@@ -10,6 +10,7 @@
  */
 package io.github.faustimangoyt.multicrossplay.client.screen;
 
+import io.github.faustimangoyt.multicrossplay.client.Mc;
 import io.github.faustimangoyt.multicrossplay.MultiCrossPlay;
 import io.github.faustimangoyt.multicrossplay.xbox.XboxService;
 import net.minecraft.ChatFormatting;
@@ -37,7 +38,7 @@ public final class XboxLinkScreen extends Screen {
 
     private final @Nullable Screen parent;
     private final boolean fromLan;
-    private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
+    private HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
     private String renderedSignature = "";
 
     public XboxLinkScreen(@Nullable Screen parent, boolean fromLan) {
@@ -138,7 +139,7 @@ public final class XboxLinkScreen extends Screen {
 
     @Override
     protected void rebuildWidgets() {
-        layout.removeChildren();
+        layout = new HeaderAndFooterLayout(this);
         clearWidgets();
         init();
     }
@@ -153,6 +154,6 @@ public final class XboxLinkScreen extends Screen {
         if (xbox().state() == XboxService.State.SIGNING_IN) {
             xbox().cancelSignIn();
         }
-        minecraft.gui.setScreen(parent);
+        Mc.setScreen(minecraft, parent);
     }
 }

@@ -1,25 +1,46 @@
 // MultiCrossPlay++ — Java ↔ Bedrock crossplay for singleplayer worlds and Geyser servers.
 // Copyright (C) 2026 faustimangoYT. Licensed under the GNU General Public License v3.0 (see LICENSE).
+//
+// Build script shared by every Minecraft version (Stonecutter applies it to each project in versions/<mc>).
+// Two ways of running Geyser, chosen per version by `geyser_mode`:
+//   mod      — the patched Geyser-Fabric runs inside the server (26.4, where it was written for)
+//   embedded — MultiCrossPlay++ runs Geyser's Minecraft-independent core itself (scripts/make-geyser-core.py) and
+//              ViaFabric bridges its Java protocol (26.4) to the version being played; Floodgate is the official build
+//              for that version
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.20.2"
+    id("dev.kikugie.loom-back-compat")
 }
 
-val modVersion: String = providers.gradleProperty("mod_version").get()
-val minecraftVersion: String = providers.gradleProperty("minecraft_version").get()
-val minecraftRange: String = providers.gradleProperty("minecraft_range").get()
-val loaderVersion: String = providers.gradleProperty("loader_version").get()
-val fabricApiVersion: String = providers.gradleProperty("fabric_api_version").get()
-val modMenuVersion: String = providers.gradleProperty("modmenu_version").get()
+// Project properties: versions/<mc>/gradle.properties first, then the root gradle.properties
+fun prop(name: String): String = property(name).toString()
+fun propOrEmpty(name: String): String = findProperty(name)?.toString() ?: ""
 
-version = "$modVersion+mc$minecraftVersion"
-group = providers.gradleProperty("maven_group").get()
+val mc = stonecutter.current.version
+val modVersion = prop("mod_version")
+val javaVersion = prop("java_version").toInt()
+val geyserMode = prop("geyser_mode")
+val embedded = geyserMode == "embedded"
+val geyserBundle = prop("geyser_bundle_version")
+val floodgateBundle = prop("floodgate_bundle_version")
+val depsGroup = "io.github.faustimangoyt.multicrossplay.deps"
+
+version = "$modVersion+mc$mc"
+group = prop("maven_group")
 base.archivesName.set("MultiCrossPlay")
 
+stonecutter {
+    constants["embedded"] = embedded
+}
+
 repositories {
-    // Patched Geyser + Floodgate, installed by scripts/install-local-deps.sh
-    maven(uri(layout.projectDirectory.dir("libs/maven"))) {
+    // Patched Geyser builds, installed by scripts/install-local-deps.sh
+    maven(rootProject.uri("libs/maven")) {
         name = "MultiCrossPlayLocal"
-        content { includeGroup("io.github.faustimangoyt.multicrossplay.deps") }
+        content { includeGroup(depsGroup) }
+    }
+    maven("https://api.modrinth.com/maven") {
+        name = "Modrinth"
+        content { includeGroup("maven.modrinth") }
     }
     maven("https://maven.terraformersmc.com/releases") {
         name = "TerraformersMC"
@@ -29,28 +50,40 @@ repositories {
     mavenCentral()
 }
 
-// Geyser (patched for Java 26.4 + 26.4.1, see patches/) and Floodgate are built by scripts/build-deps.sh
-val geyserJar = file("libs/Geyser-Fabric.jar")
-val floodgateJar = file("libs/floodgate-fabric.jar")
+val geyserApiJars = listOf("META-INF/jars/base-api-*.jar", "META-INF/jars/events-*.jar", "META-INF/jars/api-*.jar", "META-INF/jars/cumulus-*.jar")
 
 dependencies {
-    minecraft("com.mojang:minecraft:$minecraftVersion")
-    implementation("net.fabricmc:fabric-loader:$loaderVersion")
-    implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
+    minecraft("com.mojang:minecraft:$mc")
+    loomx.applyMojangMappings()
+    modImplementation("net.fabricmc:fabric-loader:${prop("loader_version")}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${prop("fabric_api_version")}")
 
     // Optional: config screen inside Mod Menu
-    compileOnly("com.terraformersmc:modmenu:$modMenuVersion") { isTransitive = false }
+    modCompileOnly("com.terraformersmc:modmenu:${prop("modmenu_version")}") { isTransitive = false }
 
-    // Bundled mods (jar-in-jar)
-    compileOnly(files(geyserJar))
-    // Geyser API types that live in Geyser's nested jars (compile only; Geyser provides them at runtime)
-    compileOnly(zipTree(geyserJar).matching { include("META-INF/jars/base-api-*.jar", "META-INF/jars/events-*.jar", "META-INF/jars/api-*.jar", "META-INF/jars/cumulus-*.jar") })
-    compileOnly(files(floodgateJar))
-    include("io.github.faustimangoyt.multicrossplay.deps:geyser-fabric:2.12.2-mcp.1")
-    include("io.github.faustimangoyt.multicrossplay.deps:floodgate-fabric:2.2.8-mcp.1")
-    // Development runs and client tests load the bundled mods directly
-    localRuntime("io.github.faustimangoyt.multicrossplay.deps:geyser-fabric:2.12.2-mcp.1")
-    localRuntime("io.github.faustimangoyt.multicrossplay.deps:floodgate-fabric:2.2.8-mcp.1")
+    if (embedded) {
+        val coreJar = rootProject.file("libs/geyser-core.jar")
+        compileOnly(files(coreJar))
+        compileOnly(zipTree(coreJar).matching { include(geyserApiJars + listOf("META-INF/jars/cloud-core-*.jar", "META-INF/jars/geantyref-*.jar")) })
+        include("$depsGroup:geyser-core:$geyserBundle")
+        localRuntime("$depsGroup:geyser-core:$geyserBundle")
+        // Official, unmodified builds for this Minecraft version
+        include("maven.modrinth:floodgate:${prop("floodgate_version")}")
+        include("maven.modrinth:viafabric:${prop("viafabric_version")}")
+        modLocalRuntime("maven.modrinth:floodgate:${prop("floodgate_version")}")
+        modLocalRuntime("maven.modrinth:viafabric:${prop("viafabric_version")}")
+        // Development runs only: Loom does not load the ViaVersion nested in ViaFabric (the release jar does)
+        modLocalRuntime("maven.modrinth:viaversion:5.13.3-SNAPSHOT+1167")
+    } else {
+        val geyserJar = rootProject.file("libs/Geyser-Fabric.jar")
+        compileOnly(files(geyserJar))
+        compileOnly(zipTree(geyserJar).matching { include(geyserApiJars) })
+        compileOnly(files(rootProject.file("libs/floodgate-fabric.jar")))
+        include("$depsGroup:geyser-fabric:$geyserBundle")
+        include("$depsGroup:floodgate-fabric:$floodgateBundle")
+        localRuntime("$depsGroup:geyser-fabric:$geyserBundle")
+        localRuntime("$depsGroup:floodgate-fabric:$floodgateBundle")
+    }
 
     // Xbox Live broadcaster (MCXboxBroadcast core, minimal mode), shaded + relocated
     implementation(project(path = ":xbox-core", configuration = "shadow"))
@@ -64,32 +97,60 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+// Each Geyser mode compiles only its own glue, and each version only the screens it has
+sourceSets.main {
+    java {
+        if (embedded) exclude("**/geyser/mod/**") else exclude("**/geyser/embedded/**", "**/mixin/embedded/**")
+        propOrEmpty("excluded_sources").split(',').map(String::trim).filter(String::isNotEmpty).forEach { exclude(it) }
+    }
+}
+
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
     withSourcesJar()
 }
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    options.release.set(25)
+    options.release.set(javaVersion)
     options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Xlint:unchecked"))
 }
 
+fun jsonList(items: List<String>) = items.joinToString(", ", "[", "]") { "\"$it\"" }
+
 tasks.processResources {
+    val depends = buildMap {
+        put("fabricloader", ">=${prop("loader_version")}")
+        put("fabric-api", "*")
+        put("minecraft", prop("minecraft_range"))
+        put("java", ">=$javaVersion")
+        if (embedded) {
+            put("multicrossplay-geyser-core", geyserBundle)
+            put("floodgate", "*")
+            put("viafabric", "*")
+        } else {
+            put("geyser-fabric", geyserBundle)
+            put("floodgate", floodgateBundle)
+        }
+    }
     val props = mapOf(
         "version" to project.version.toString(),
-        "minecraft_range" to minecraftRange,
-        "loader_version" to loaderVersion
+        "depends" to depends.entries.joinToString(",\n    ", "{\n    ", "\n  }") { (k, v) -> "\"$k\": \"$v\"" },
+        // Another Geyser-Fabric next to the bundled core would run a second Geyser on the same ports
+        "breaks" to if (embedded) "{\n    \"geyser-fabric\": \"*\"\n  }" else "{}",
+        "java_version" to javaVersion.toString(),
+        "client_mixins" to jsonList(prop("client_mixins").split(',').map(String::trim).filter(String::isNotEmpty)),
+        "server_mixins" to jsonList(propOrEmpty("server_mixins").split(',').map(String::trim).filter(String::isNotEmpty))
     )
     inputs.properties(props)
-    filesMatching("fabric.mod.json") { expand(props) }
+    filesMatching(listOf("fabric.mod.json", "*.mixins.json")) { expand(props) }
 }
 
 tasks.jar {
-    from("LICENSE") { rename { "LICENSE_MultiCrossPlay" } }
-    from("CREDITS.md")
-    from("NOTICE.md")
-    from("licenses") { into("META-INF/licenses") }
+    from(rootProject.file("LICENSE")) { rename { "LICENSE_MultiCrossPlay" } }
+    from(rootProject.file("CREDITS.md"))
+    from(rootProject.file("NOTICE.md"))
+    from(rootProject.file("licenses")) { into("META-INF/licenses") }
 }
 
 tasks.test {
@@ -100,10 +161,21 @@ loom {
     runs {
         named("client") { ideConfigGenerated(true) }
         named("server") { ideConfigGenerated(true) }
+        // Client tests run on small CI machines next to Gradle
+        matching { it.name == "clientGameTest" }.configureEach { vmArgs("-Xmx1536M") }
     }
 }
 
-// Automated client tests (real game, real world): ./gradlew runClientGameTest (headless with xvfb-run on Linux)
+// Collects the finished jar of this version in <root>/build/libs/<mod version>/
+tasks.register<Copy>("collectJar") {
+    group = "build"
+    description = "Builds this version's jar and copies it to build/libs/$modVersion/"
+    from(loomx.modJar.flatMap { it.archiveFile })
+    into(rootProject.layout.buildDirectory.dir("libs/$modVersion"))
+}
+
+// Automated client test (real game, real world, real Bedrock join): ./gradlew :<mc>:runClientGameTest
+// Headless on Linux with xvfb-run; testsrv/lan-gametest.sh drives the external Bedrock client.
 fabricApi {
     configureTests {
         createSourceSet = true

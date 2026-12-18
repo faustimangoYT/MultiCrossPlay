@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Adds a full-width "Open to LAN" / "Close LAN" button right above "Save and Quit to Title" in singleplayer.
- * Java 26.4 moved LAN hosting into "World Options..."; this brings back the one-click button.
+ * Java 26.3+ moved LAN hosting into "World Options..."; this brings back the one-click button.
  */
 @Mixin(PauseScreen.class)
 public abstract class PauseScreenMixin extends Screen {
@@ -35,9 +35,10 @@ public abstract class PauseScreenMixin extends Screen {
         super(title);
     }
 
+    // The full-width "Save and Quit" / "Disconnect" button (the only full-width call on 26.3+)
     @WrapOperation(
         method = "createPauseMenu",
-        at = @At(value = "INVOKE",
+        at = @At(value = "INVOKE", ordinal = 0,
             target = "Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;addChild(Lnet/minecraft/client/gui/layouts/LayoutElement;I)Lnet/minecraft/client/gui/layouts/LayoutElement;")
     )
     private LayoutElement multicrossplay$addLanButton(GridLayout.RowHelper rows, LayoutElement element, int span, Operation<LayoutElement> original) {

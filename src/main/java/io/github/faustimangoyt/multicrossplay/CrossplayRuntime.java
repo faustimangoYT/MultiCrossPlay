@@ -21,7 +21,6 @@ import org.geysermc.geyser.api.GeyserApi;
 import org.geysermc.geyser.api.event.EventRegistrar;
 import org.geysermc.geyser.api.event.bedrock.SessionDisconnectEvent;
 import org.geysermc.geyser.api.event.bedrock.SessionJoinEvent;
-import org.geysermc.geyser.platform.mod.GeyserModBootstrap;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -174,8 +173,7 @@ public final class CrossplayRuntime {
     }
 
     private void publishHostedWorld() {
-        MinecraftServer server = GeyserModBootstrap.getInstance().getServer();
-        if (server == null) {
+        if (!(GeyserSetup.host().server() instanceof MinecraftServer server)) {
             return;
         }
         // World data is read on the server thread (this may be called from Geyser's or a settings thread)

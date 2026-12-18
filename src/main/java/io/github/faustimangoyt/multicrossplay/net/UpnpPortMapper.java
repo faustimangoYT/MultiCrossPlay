@@ -312,14 +312,41 @@ public final class UpnpPortMapper {
             host = host.substring(1, host.length() - 1);
         }
         try {
-            InetAddress address = InetAddress.ofLiteral(host);
-            return isLocal(address) ? address : null;
+            InetAddress address = ipLiteral(host);
+            return address != null && isLocal(address) ? address : null;
         } catch (IllegalArgumentException e) {
             return null;
         }
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private static final java.util.regex.Pattern IPV4_LITERAL =
+        java.util.regex.Pattern.compile("^(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}$");
+    private static final java.util.regex.Pattern IPV6_LITERAL = java.util.regex.Pattern.compile("^[0-9A-Fa-f:.]+$");
+
+    /**
+     * Parses an IP address literal without ever doing a DNS lookup (a router's answer must not make this PC resolve
+     * names it chose). Equivalent to Java 22's {@code InetAddress.ofLiteral}, which Minecraft 1.21.11's Java 21 lacks.
+     *
+     * @return the address, or null when {@code host} is not an IPv4 or IPv6 literal
+     */
+    static @Nullable InetAddress ipLiteral(String host) {
+        if (host == null || host.isEmpty() || host.length() > 45) {
+            return null;
+        }
+        boolean v4 = IPV4_LITERAL.matcher(host).matches();
+        boolean v6 = !v4 && host.indexOf(':') >= 0 && IPV6_LITERAL.matcher(host).matches();
+        if (!v4 && !v6) {
+            return null;
+        }
+        try {
+            // A literal is parsed directly; getByName only resolves names, which the checks above already excluded
+            return InetAddress.getByName(host);
+        } catch (java.net.UnknownHostException e) {
+            return null;
+        }
+    }
 
     /** A home router is a private, link-local or carrier-grade-NAT address; never loopback or public. */
     static boolean isLocal(InetAddress address) {

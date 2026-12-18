@@ -19,7 +19,11 @@ import io.github.faustimangoyt.multicrossplay.client.screen.SettingsScreen;
 import io.github.faustimangoyt.multicrossplay.client.screen.XboxLinkScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+//? if >=26.1 {
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+//?} else {
+/*import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+*///?}
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
@@ -72,19 +76,29 @@ public final class MultiCrossPlayClient implements ClientModInitializer {
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> RemoteServerWatcher.onJoin(client));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> RemoteServerWatcher.onDisconnect());
-        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> runtime.shutdown());
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
+            io.github.faustimangoyt.multicrossplay.geyser.GeyserSetup.host().shutdown();
+            runtime.shutdown();
+        });
 
         // Settings and Xbox linking without Mod Menu: /multicrossplay, /multicrossplay link
+        //? if >=26.1 {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> dispatcher.register(
             ClientCommands.literal("multicrossplay")
                 .executes(context -> openLater(mc -> new SettingsScreen(null)))
                 .then(ClientCommands.literal("link").executes(context -> openLater(mc -> new XboxLinkScreen(null, false))))));
+        //?} else {
+        /*ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> dispatcher.register(
+            ClientCommandManager.literal("multicrossplay")
+                .executes(context -> openLater(mc -> new SettingsScreen(null)))
+                .then(ClientCommandManager.literal("link").executes(context -> openLater(mc -> new XboxLinkScreen(null, false))))));
+        *///?}
     }
 
     /** Opens a screen after the chat screen that ran the command has closed. */
     private static int openLater(java.util.function.Function<Minecraft, net.minecraft.client.gui.screens.Screen> screen) {
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> mc.gui.setScreen(screen.apply(mc)));
+        mc.execute(() -> Mc.setScreen(mc, screen.apply(mc)));
         return 1;
     }
 

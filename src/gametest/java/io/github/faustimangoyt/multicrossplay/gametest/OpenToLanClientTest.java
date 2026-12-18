@@ -25,7 +25,16 @@ public final class OpenToLanClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             context.takeScreenshot("multicrossplay-pause-menu");
 
+            //? if >=26.2 {
+            // MultiCrossPlay++'s one-click button (Java 26.2+ moved LAN into World Options)
             context.clickScreenButton("multicrossplay.button.open_lan");
+            //?} else {
+            /*// Minecraft's own path: Open to LAN -> Start LAN World (MultiCrossPlay++ hooks the publish itself)
+            context.clickScreenButton("menu.shareToLan");
+            context.waitTicks(10);
+            context.takeScreenshot("multicrossplay-share-to-lan");
+            context.clickScreenButton("lanServer.start");
+            *///?}
             context.waitTicks(10);
             // First time: the one-time Xbox link screen appears; "Not now" for the test
             if (context.tryClickScreenButton("multicrossplay.link.later")) {
@@ -51,6 +60,7 @@ public final class OpenToLanClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             context.takeScreenshot("multicrossplay-after-bedrock-join");
 
+            //? if >=26.2 {
             // Pause menu now offers "Close LAN"
             context.setScreen(() -> new PauseScreen(true));
             context.waitTicks(10);
@@ -58,7 +68,11 @@ public final class OpenToLanClientTest implements FabricClientGameTest {
             context.clickScreenButton("multicrossplay.button.close_lan");
             context.waitFor(mc -> GeyserImpl.getInstance() == null || !GeyserImpl.getInstance().isEnabled(), 20 * 30);
             writeMarker("closed");
+            //?}
         }
+        // Closing the world always ends crossplay for it
+        context.waitFor(mc -> GeyserImpl.getInstance() == null || !GeyserImpl.getInstance().isEnabled(), 20 * 30);
+        writeMarker("world-closed");
     }
 
     private static void writeMarker(String text) {

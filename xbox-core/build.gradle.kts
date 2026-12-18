@@ -68,7 +68,8 @@ dependencies {
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    options.release.set(25)
+    // Java 21: the same jar runs on Minecraft 1.21.11 (Java 21) and 26.x (Java 25)
+    options.release.set(21)
     options.compilerArgs.addAll(listOf("-Xlint:-options", "-proc:none"))
 }
 

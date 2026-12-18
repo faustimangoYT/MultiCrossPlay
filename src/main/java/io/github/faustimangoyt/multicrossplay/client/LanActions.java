@@ -52,18 +52,26 @@ public final class LanActions {
             return;
         }
         int port = HttpUtil.getAvailablePort();
+        //? if >=26.2 {
         boolean ok = server.publishServer(MinecraftServer.MultiplayerScope.LAN, port);
+        //?} else {
+        /*boolean ok = server.publishServer(server.getDefaultGameType(), false, port);
+        *///?}
         if (ok) {
             Component portText = ComponentUtils.copyOnClickText(String.valueOf(port));
-            mc.gui.hud.getChat().addClientSystemMessage(Component.translatable("menu.multiplayerOptions.publish.started.lan", portText));
+            //? if >=26.2 {
+            Mc.message(mc, Component.translatable("menu.multiplayerOptions.publish.started.lan", portText));
+            //?} else {
+            /*Mc.message(mc, Component.translatable("commands.publish.started", portText));
+            *///?}
         } else {
-            mc.gui.hud.getChat().addClientSystemMessage(Component.translatable("commands.publish.failed"));
+            Mc.message(mc, Component.translatable("commands.publish.failed"));
         }
         mc.updateTitle();
 
         // Back to the game; the one-time Xbox link screen (if needed) is opened by MultiCrossPlayClient for every way of
         // opening LAN (this button, World Options or /publish)
-        mc.gui.setScreen(null);
+        Mc.setScreen(mc, null);
     }
 
     /** Called once crossplay hosting started, however LAN was opened. */
@@ -72,7 +80,7 @@ public final class LanActions {
         XboxService xbox = MultiCrossPlay.runtime().xbox();
         if (config.crossplayEnabled && config.xboxBroadcast && shouldAskToLink(xbox)) {
             // A tick later, so it opens after World Options or the pause menu has closed itself
-            mc.execute(() -> mc.execute(() -> mc.gui.setScreen(new XboxLinkScreen(null, true))));
+            mc.execute(() -> mc.execute(() -> Mc.setScreen(mc, new XboxLinkScreen(null, true))));
         }
     }
 
@@ -109,10 +117,12 @@ public final class LanActions {
         if (server == null || !server.isPublished()) {
             return;
         }
+        //? if >=26.2 {
         if (server.unpublishServer()) {
-            mc.gui.hud.getChat().addClientSystemMessage(Component.translatable("menu.multiplayerOptions.publish.stopped"));
+            Mc.message(mc, Component.translatable("menu.multiplayerOptions.publish.stopped"));
         }
+        //?}
         mc.updateTitle();
-        mc.gui.setScreen(null);
+        Mc.setScreen(mc, null);
     }
 }

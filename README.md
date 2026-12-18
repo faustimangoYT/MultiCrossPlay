@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  Minecraft Java <b>26.4</b> and <b>26.4.1</b> · Fabric · <a href="LICENSE">GPL-3.0</a>
+  Minecraft Java <b>1.21.11</b> · <b>26.1–26.1.2</b> · <b>26.2</b> · <b>26.3</b> · <b>26.4–26.4.1</b> · Fabric · <a href="LICENSE">GPL-3.0</a><br>
+  Bedrock friends always on the latest Bedrock version (26.70 / 26.71)
 </p>
 
 ---
@@ -43,14 +44,25 @@ Bedrock players appear in your world with a `.` before their gamertag (for examp
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.4 or 26.4.1, and [Fabric API](https://modrinth.com/mod/fabric-api). Fabulously Optimized works too.
-2. Download [`MultiCrossPlay-1.0.0+mc26.4.jar`](releases/MultiCrossPlay-1.0.0+mc26.4.jar) (SHA-256 in [`releases/SHA256SUMS.txt`](releases/SHA256SUMS.txt)) and put it in your `mods` folder. **Do not add Geyser or Floodgate**: they are already inside, patched for 26.4.
-3. Start the game, open a world, press **Esc → Open to LAN**.
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version. Fabulously Optimized works too.
+2. Download the jar for your Minecraft version from [Releases](https://github.com/faustimangoYT/MultiCrossPlay/releases) (or Modrinth / CurseForge) and put it in your `mods` folder. **Do not add Geyser, Floodgate or ViaFabric**: everything is already inside.
+
+| Minecraft Java | Jar | How Geyser runs |
+|---|---|---|
+| 26.4, 26.4.1 | `MultiCrossPlay-1.0.0+mc26.4.jar` | Geyser-Fabric (patched) inside the game |
+| 26.3 | `MultiCrossPlay-1.0.0+mc26.3.jar` | Geyser core run by MultiCrossPlay++, bridged by ViaFabric |
+| 26.2 | `MultiCrossPlay-1.0.0+mc26.2.jar` | same |
+| 26.1, 26.1.1, 26.1.2 | `MultiCrossPlay-1.0.0+mc26.1.2.jar` | same |
+| 1.21.11 | `MultiCrossPlay-1.0.0+mc1.21.11.jar` | same (Java 21) |
+
+Every jar uses the same, newest Geyser, so Bedrock players always join with the latest Bedrock version: Bedrock updates itself on consoles and phones and cannot go back to an older version. On versions before 26.4, ViaFabric translates between that Geyser (which speaks Java 26.4) and your game; it stays invisible (its multiplayer-menu button is hidden).
+
+3. Start the game, open a world and open it to LAN: **Esc → Open to LAN** (on 26.3 and newer MultiCrossPlay++ adds that one-click button; on 1.21.11, 26.1 and 26.2 it is Minecraft's own button, and any way of opening LAN starts crossplay).
 4. The first time, link your Xbox account (a Microsoft code page, once). That's it, forever.
 
 Settings: *World Options → Crossplay (MultiCrossPlay++)…*, [Mod Menu](https://modrinth.com/mod/modmenu), or `/multicrossplay` in chat.
 
-**Languages:** every language Minecraft offers. English and Spanish are written by hand; the "Open to LAN" button uses Minecraft's own translation in each language; the remaining texts are machine-translated (NLLB-200) and fall back to English wherever a translation could not be validated. Corrections are welcome as pull requests to `src/main/resources/assets/multicrossplay/lang/`.
+**Languages:** 118 languages. English and Spanish are written by hand; the other languages were translated carefully string by string with Minecraft's own official terms for each language (the "Open to LAN" button uses Minecraft's own translation). A few constructed languages and dialects that could not be translated reliably (for example Klingon, Toki Pona, Quenya and some regional dialects) show English instead of a bad translation. Corrections from native speakers are very welcome as pull requests to `src/main/resources/assets/multicrossplay/lang/`.
 
 ## Privacy and safety
 
@@ -77,7 +89,7 @@ Settings: *World Options → Crossplay (MultiCrossPlay++)…*, [Mod Menu](https:
 
 ## Dedicated servers
 
-MultiCrossPlay++ also runs on a Fabric server: drop the jar in the server's `mods` folder (on Aternos: *Mods* tab, search "MultiCrossPlay++") and the server accepts Bedrock players, with Geyser and Floodgate already inside. The admin's own `config/Geyser-Fabric/config.yml` is respected; MultiCrossPlay++ only forces privacy settings and keeps Xbox achievements on for Bedrock players (switch `bedrockAchievements` in `config/multicrossplay.json`). For direct-IP joins set `transport: both` in Geyser's config.
+MultiCrossPlay++ also runs on a Fabric server: drop the jar in the server's `mods` folder (on Aternos: *Mods* tab, search "MultiCrossPlay++") and the server accepts Bedrock players, with Geyser and Floodgate already inside. The admin's own Geyser config is respected (`config/Geyser-Fabric/config.yml` on 26.4, `config/multicrossplay/geyser/config.yml` on the other versions, where Geyser always connects to the server itself); MultiCrossPlay++ only forces privacy settings and keeps Xbox achievements on for Bedrock players (switch `bedrockAchievements` in `config/multicrossplay.json`). For direct-IP joins set `transport: both` in Geyser's config.
 
 Optionally, the server can show itself in the Friends tab 24/7 with an Xbox account of its own (create a free one, for example named after the server, and have players add it as a friend). An operator links it once:
 
@@ -93,25 +105,30 @@ Optionally, the server can show itself in the Friends tab 24/7 with an Xbox acco
 
 **Can people outside my house join without being my friends?** No. Only through the Friends tab, which Xbox restricts to your friends.
 
-**Does it work with Fabulously Optimized?** Yes. It was built against FO 16 for 26.4.
+**Does it work with Fabulously Optimized?** Yes. It was built against FO 16 for 26.4, and needs nothing beyond Fabric API on every version.
+
+**My Bedrock friend has a newer Bedrock version than the mod supports.** Bedrock updates on its own; when Mojang releases a new Bedrock protocol, a MultiCrossPlay++ update with the matching Geyser is needed. Check Releases.
 
 **Java friends?** Java players join your world the vanilla way (LAN on the same network).
 
-**Minecraft says MultiCrossPlay++ needs `geyser-fabric 2.12.2-mcp.1`.** Another Geyser or Floodgate jar is in your `mods` folder. Remove it: MultiCrossPlay++ already includes both, patched for 26.4.
+**Minecraft says MultiCrossPlay++ needs `geyser-fabric 2.12.2-mcp.1`, or that it breaks Geyser-Fabric.** Another Geyser or Floodgate jar is in your `mods` folder. Remove it: MultiCrossPlay++ already includes them.
 
 ## Building from source
 
-Requirements: JDK 25, git, internet.
+Requirements: JDK 25 and JDK 21 (for 1.21.11), git, internet.
 
 ```bash
-scripts/build-deps.sh      # rebuilds the bundled Geyser (patched) and Floodgate from their public source
-./gradlew build            # the mod jar is in build/libs/
+scripts/build-deps.sh      # rebuilds the bundled Geyser (patched) and Floodgate from their public source,
+                           # and the Minecraft-independent Geyser core (scripts/make-geyser-core.py)
+./gradlew chiseledBuild    # every version's jar ends up in build/libs/1.0.0/
 ```
+
+One source tree serves every version through [Stonecutter](https://stonecutter.kikugie.dev) (version comments like `//? if >=26.2`); per-version settings are in `versions/<mc>/gradle.properties`.
 
 The Geyser patch is in [`patches/geyser/`](patches/geyser). Exact upstream commits are in `patches/geyser/BASE_COMMIT` and `patches/FLOODGATE_COMMIT`.
 
 ## Credits and license
 
-MultiCrossPlay++ is free software under the **GNU GPL v3.0**. It bundles **Geyser** and **Floodgate** by GeyserMC (MIT) and a modified core of **MCXboxBroadcast** by rtm516 and contributors (GPL-3.0), plus the libraries listed in [CREDITS.md](CREDITS.md) and [NOTICE.md](NOTICE.md). Thank you to all of them.
+MultiCrossPlay++ is free software under the **GNU GPL v3.0**. It bundles **Geyser** and **Floodgate** by GeyserMC (MIT), on versions before 26.4 **ViaFabric** and **ViaVersion** by the ViaVersion team (GPL-3.0), and a modified core of **MCXboxBroadcast** by rtm516 and contributors (GPL-3.0), plus the libraries listed in [CREDITS.md](CREDITS.md) and [NOTICE.md](NOTICE.md). Thank you to all of them.
 
 *Not an official Minecraft product. Not approved by or associated with Mojang, Microsoft or GeyserMC. "Minecraft" and "Xbox" are trademarks of Microsoft.*

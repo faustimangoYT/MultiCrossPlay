@@ -1,5 +1,8 @@
 # Build output and caches
 build/
+**/build/
+**/run/
+.stonecutter/
 */build/
 .gradle/
 out/

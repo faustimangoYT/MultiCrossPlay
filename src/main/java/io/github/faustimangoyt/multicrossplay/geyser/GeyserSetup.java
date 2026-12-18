@@ -14,21 +14,31 @@ import io.github.faustimangoyt.multicrossplay.MultiCrossPlay;
 import io.github.faustimangoyt.multicrossplay.config.McpConfig;
 import io.github.faustimangoyt.multicrossplay.net.PortUtil;
 import org.geysermc.geyser.configuration.GeyserConfigOverrides;
-import org.geysermc.geyser.platform.mod.GeyserModHooks;
 
 /**
  * Configures the bundled Geyser through in-memory overrides (never by rewriting the user's Geyser config file) and
- * connects Geyser's lifecycle to MultiCrossPlay++.
+ * connects Geyser's lifecycle to MultiCrossPlay++ through the {@link GeyserHost} of this jar.
  * <p>
- * Singleplayer worlds opened to LAN get the full MultiCrossPlay++ setup. On a dedicated server the admin's own
- * {@code config/Geyser-Fabric/config.yml} is respected: only privacy settings are forced there.
+ * Singleplayer worlds opened to LAN get the full MultiCrossPlay++ setup. On a dedicated server the admin's own Geyser
+ * config is respected: only privacy settings (and, where MultiCrossPlay++ runs Geyser itself, the connection to the
+ * server) are forced there.
  */
 public final class GeyserSetup {
+    //? if embedded {
+    /*private static final GeyserHost HOST = new io.github.faustimangoyt.multicrossplay.geyser.embedded.EmbeddedGeyserHost();
+    *///?} else {
+    private static final GeyserHost HOST = new io.github.faustimangoyt.multicrossplay.geyser.mod.ModGeyserHost();
+    //?}
+
     private static volatile int bedrockPort = McpConfig.DEFAULT_BEDROCK_PORT;
     private static volatile int webRtcPort = McpConfig.DEFAULT_BEDROCK_PORT + 1;
     private static volatile boolean hooksAvailable = true;
 
     private GeyserSetup() {
+    }
+
+    public static GeyserHost host() {
+        return HOST;
     }
 
     /** @return the Bedrock port Geyser uses (UDP RakNet + TCP signaling); WebRTC uses this + 1 */
@@ -60,7 +70,6 @@ public final class GeyserSetup {
 
     public static void applyOverrides(McpConfig config, boolean dedicatedServer) {
         try {
-            Class.forName("org.geysermc.geyser.platform.mod.GeyserModHooks", false, GeyserSetup.class.getClassLoader());
             Class.forName("org.geysermc.geyser.configuration.GeyserConfigOverrides", false, GeyserSetup.class.getClassLoader());
         } catch (ClassNotFoundException | LinkageError e) {
             hooksAvailable = false;
@@ -82,13 +91,16 @@ public final class GeyserSetup {
         GeyserConfigOverrides.achievementsPolicy = (session, configured) ->
             MultiCrossPlay.config().get().bedrockAchievements && !"CREATIVE".equals(String.valueOf(session.getGameMode()));
 
-        GeyserModHooks.afterStart = () -> MultiCrossPlay.runtime().onGeyserStarted();
-        GeyserModHooks.afterStop = () -> MultiCrossPlay.runtime().onGeyserStopped();
-        GeyserModHooks.startFailed = () -> MultiCrossPlay.runtime().onGeyserStartFailed();
+        try {
+            HOST.preLaunch(dedicatedServer);
+        } catch (LinkageError e) {
+            hooksAvailable = false;
+            MultiCrossPlay.LOGGER.error("[MultiCrossPlay++] The bundled Geyser could not be set up ({}). "
+                + "Remove other Geyser and Floodgate jars from the mods folder: MultiCrossPlay++ already includes them.", e.toString());
+            return;
+        }
 
         if (dedicatedServer) {
-            // The admin's Geyser config decides ports, auth and gameplay
-            GeyserModHooks.shouldStart = () -> MultiCrossPlay.config().get().crossplayEnabled;
             return;
         }
 
@@ -114,28 +126,29 @@ public final class GeyserSetup {
         GeyserConfigOverrides.set("GEYSER_GAMEPLAY_ENABLE_CUSTOM_CONTENT", "true"); // Java-only blocks and items
         GeyserConfigOverrides.set("GEYSER_GAMEPLAY_ENABLE_INTEGRATED_PACK", "true"); // needed by several of the above
         GeyserConfigOverrides.set("GEYSER_GAMEPLAY_SHOW_COORDINATES", "true"); // like F3 on Java
+    }
 
-        // The port is chosen when the world is opened (not at game launch), so it is always free at that moment and
-        // nothing listens on the network until the player opens the world
-        GeyserModHooks.reloadConfigBeforeStart = true;
-        GeyserModHooks.suppressIntegratedStartMessage = true;
-        GeyserModHooks.shouldStart = () -> {
-            McpConfig current = MultiCrossPlay.config().get();
-            if (!current.crossplayEnabled) {
-                return false;
-            }
-            int port = PortUtil.findBedrockPortPair(current.bedrockPort);
-            if (port == -1) {
-                MultiCrossPlay.LOGGER.warn("[MultiCrossPlay++] No free Bedrock port pair found from {}; trying it anyway", current.bedrockPort);
-                port = current.bedrockPort;
-            } else if (port != current.bedrockPort) {
-                MultiCrossPlay.LOGGER.info("[MultiCrossPlay++] Bedrock port {} is busy, using {} instead", current.bedrockPort, port);
-            }
-            bedrockPort = port;
-            webRtcPort = port + 1;
-            GeyserConfigOverrides.set("GEYSER_BEDROCK_PORT", Integer.toString(port));
-            GeyserConfigOverrides.set("GEYSER_BEDROCK_WEBRTC_PORT", Integer.toString(port + 1));
-            return true;
-        };
+    /**
+     * A world is being opened to LAN: decides whether Geyser starts and picks a free Bedrock port pair for it.
+     *
+     * @return false when crossplay is switched off in the settings
+     */
+    public static boolean prepareLanStart() {
+        McpConfig current = MultiCrossPlay.config().get();
+        if (!current.crossplayEnabled) {
+            return false;
+        }
+        int port = PortUtil.findBedrockPortPair(current.bedrockPort);
+        if (port == -1) {
+            MultiCrossPlay.LOGGER.warn("[MultiCrossPlay++] No free Bedrock port pair found from {}; trying it anyway", current.bedrockPort);
+            port = current.bedrockPort;
+        } else if (port != current.bedrockPort) {
+            MultiCrossPlay.LOGGER.info("[MultiCrossPlay++] Bedrock port {} is busy, using {} instead", current.bedrockPort, port);
+        }
+        bedrockPort = port;
+        webRtcPort = port + 1;
+        GeyserConfigOverrides.set("GEYSER_BEDROCK_PORT", Integer.toString(port));
+        GeyserConfigOverrides.set("GEYSER_BEDROCK_WEBRTC_PORT", Integer.toString(port + 1));
+        return true;
     }
 }

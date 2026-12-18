@@ -11,6 +11,7 @@
 package io.github.faustimangoyt.multicrossplay;
 
 import io.github.faustimangoyt.multicrossplay.config.ConfigStore;
+import io.github.faustimangoyt.multicrossplay.geyser.GeyserSetup;
 import io.github.faustimangoyt.multicrossplay.net.UpnpPortMapper;
 import io.github.faustimangoyt.multicrossplay.xbox.TokenVault;
 import io.github.faustimangoyt.multicrossplay.xbox.XboxService;
@@ -74,9 +75,16 @@ public final class MultiCrossPlay implements ModInitializer {
     @Override
     public void onInitialize() {
         CrossplayRuntime runtime = runtime();
-        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
+        boolean dedicated = FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER;
+        if (GeyserSetup.hooksAvailable()) {
+            GeyserSetup.host().initialize(dedicated);
+        }
+        if (dedicated) {
             DedicatedServerSupport.install(runtime);
-            ServerLifecycleEvents.SERVER_STOPPED.register(server -> runtime.shutdown());
+            ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+                GeyserSetup.host().shutdown();
+                runtime.shutdown();
+            });
         }
         LOGGER.info("[MultiCrossPlay++] {} ready (Java {} <-> Bedrock crossplay)", version(), net.minecraft.SharedConstants.getCurrentVersion().name());
     }

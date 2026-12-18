@@ -10,6 +10,7 @@
  */
 package io.github.faustimangoyt.multicrossplay.client.screen;
 
+import io.github.faustimangoyt.multicrossplay.client.Mc;
 import io.github.faustimangoyt.multicrossplay.CrossplayRuntime;
 import io.github.faustimangoyt.multicrossplay.MultiCrossPlay;
 import io.github.faustimangoyt.multicrossplay.config.McpConfig;
@@ -41,7 +42,7 @@ public final class SettingsScreen extends Screen {
     private static final int WIDTH = 310;
 
     private final @Nullable Screen parent;
-    private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
+    private HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
     private @Nullable ScrollableLayout scroll;
     private String renderedSignature = "";
     private boolean checkedLink;
@@ -97,16 +98,16 @@ public final class SettingsScreen extends Screen {
         content.addChild(new StringWidget(xboxLine(xbox), font).setMaxWidth(WIDTH));
         if (xbox.isSignedIn()) {
             content.addChild(Button.builder(Component.translatable("multicrossplay.settings.xbox.unlink"), b ->
-                minecraft.gui.setScreen(new ConfirmScreen(confirmed -> {
+                Mc.setScreen(minecraft, new ConfirmScreen(confirmed -> {
                     if (confirmed) {
                         xbox().signOut();
                     }
-                    minecraft.gui.setScreen(this);
+                    Mc.setScreen(minecraft, this);
                 }, Component.translatable("multicrossplay.settings.xbox.unlink.title"),
                     Component.translatable("multicrossplay.settings.xbox.unlink.message")))).width(WIDTH).build());
         } else {
             content.addChild(Button.builder(Component.translatable("multicrossplay.settings.xbox.link"),
-                b -> minecraft.gui.setScreen(new XboxLinkScreen(this, false))).width(WIDTH).build());
+                b -> Mc.setScreen(minecraft, new XboxLinkScreen(this, false))).width(WIDTH).build());
         }
         content.addChild(toggle("multicrossplay.settings.broadcast", config.xboxBroadcast, (c, v) -> c.xboxBroadcast = v));
         content.addChild(toggle("multicrossplay.settings.servers", config.broadcastServers, (c, v) -> c.broadcastServers = v));
@@ -121,7 +122,7 @@ public final class SettingsScreen extends Screen {
 
         LinearLayout footer = layout.addToFooter(LinearLayout.horizontal().spacing(8));
         footer.addChild(Button.builder(Component.translatable("multicrossplay.settings.credits"),
-            b -> minecraft.gui.setScreen(new CreditsScreen(this))).width(150).build());
+            b -> Mc.setScreen(minecraft, new CreditsScreen(this))).width(150).build());
         footer.addChild(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(150).build());
 
         layout.visitWidgets(this::addRenderableWidget);
@@ -173,7 +174,7 @@ public final class SettingsScreen extends Screen {
         if (!checkedLink) {
             checkedLink = true;
             if (xbox().errorKind() == XboxService.ErrorKind.LINK_EXPIRED && io.github.faustimangoyt.multicrossplay.client.LanActions.shouldAskToLink(xbox())) {
-                minecraft.gui.setScreen(new XboxLinkScreen(this, false));
+                Mc.setScreen(minecraft, new XboxLinkScreen(this, false));
                 return;
             }
         }
@@ -184,7 +185,7 @@ public final class SettingsScreen extends Screen {
 
     @Override
     protected void rebuildWidgets() {
-        layout.removeChildren();
+        layout = new HeaderAndFooterLayout(this);
         clearWidgets();
         init();
     }
@@ -194,7 +195,9 @@ public final class SettingsScreen extends Screen {
         if (scroll != null) {
             scroll.arrangeElements();
             scroll.setMaxHeight(layout.getContentHeight());
+            //? if >=26.1 {
             scroll.setMinHeight(layout.getContentHeight());
+            //?}
         }
         layout.arrangeElements();
         if (scroll != null) {
@@ -219,6 +222,6 @@ public final class SettingsScreen extends Screen {
     @Override
     public void onClose() {
         savePendingPort();
-        minecraft.gui.setScreen(parent);
+        Mc.setScreen(minecraft, parent);
     }
 }

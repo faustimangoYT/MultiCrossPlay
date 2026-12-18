@@ -39,3 +39,6 @@ GEYSER_VERSION="2.12.2-mcp.1"
 FLOODGATE_VERSION="2.2.8-mcp.1"
 install_jar geyser-fabric "$GEYSER_VERSION" libs/Geyser-Fabric.jar
 install_jar floodgate-fabric "$FLOODGATE_VERSION" libs/floodgate-fabric.jar
+# Minecraft-independent Geyser core for 1.21.11, 26.1, 26.2 and 26.3 (same Geyser build, platform layer removed)
+python3 scripts/make-geyser-core.py libs/Geyser-Fabric.jar libs/geyser-core.jar "$GEYSER_VERSION"
+install_jar geyser-core "$GEYSER_VERSION" libs/geyser-core.jar

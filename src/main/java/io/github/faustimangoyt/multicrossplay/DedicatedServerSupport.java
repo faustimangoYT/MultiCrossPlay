@@ -14,7 +14,9 @@ import com.mojang.brigadier.CommandDispatcher;
 import io.github.faustimangoyt.multicrossplay.geyser.GeyserSetup;
 import io.github.faustimangoyt.multicrossplay.xbox.XboxService;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+//? if >=26.4 {
 import net.minecraft.commands.CommandPermissionLevels;
+//?}
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -67,7 +69,11 @@ final class DedicatedServerSupport {
                                  AtomicReference<CommandSourceStack> requester) {
         XboxService xbox = runtime.xbox();
         dispatcher.register(Commands.literal("multicrossplay")
+            //? if >=26.4 {
             .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
+            //?} else {
+            /*.requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+            *///?}
             .executes(context -> status(context.getSource(), runtime))
             .then(Commands.literal("status").executes(context -> status(context.getSource(), runtime)))
             .then(Commands.literal("link").executes(context -> {

@@ -1,12 +1,10 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "io.github.faustimangoyt.multicrossplay.mixin.client",
-  "compatibilityLevel": "JAVA_25",
-  "client": [
-    "PauseScreenMixin",
-    "WorldOptionsScreenMixin"
-  ],
+  "package": "io.github.faustimangoyt.multicrossplay.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "client": ${client_mixins},
+  "server": ${server_mixins},
   "injectors": {
     "defaultRequire": 1
   }
