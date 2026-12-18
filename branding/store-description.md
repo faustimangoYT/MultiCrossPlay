@@ -1,0 +1,51 @@
+![Your Bedrock friends join your Java world](https://raw.githubusercontent.com/faustimangoYT/multicrossplay/main/branding/gallery/01-play-with-bedrock-friends.png)
+
+**Play your Java world with friends on Switch, Xbox, PlayStation, phones and Windows. Only you install a mod. They install nothing.**
+
+Press **Esc → Open to LAN** and your singleplayer world is open to Minecraft Bedrock Edition. Your Xbox friends see it in their **Friends tab** and join with one tap, from anywhere in the world. No server to rent, no IP or port to type, no Geyser setup, no config files.
+
+**How it works, in 3 steps**
+
+1. Install [Fabric](https://fabricmc.net/use/installer/), [Fabric API](https://modrinth.com/mod/fabric-api) and this mod (pick the file for your Minecraft version).
+2. Open a world, press **Esc → Open to LAN**.
+3. The first time, link your Xbox account with the short code shown on screen (once, not per world). Done: your Bedrock friends see your world in their Friends tab.
+
+Players on your own network also see it under **LAN Games** right away, even without linking Xbox.
+
+**Why people use it**
+
+- **Zero setup for your friends.** Consoles and phones cannot install mods; they don't need to. They join from the normal Bedrock menu.
+- **Always the newest Bedrock.** Bedrock updates itself and can't go back, so every file speaks the latest Bedrock version.
+- **Java gameplay for everyone.** It is your Java world: Java blocks, mobs, redstone, commands and datapacks. Bedrock players play by Java rules.
+- **Xbox achievements stay on** for Bedrock players (except in Creative, same as Bedrock).
+- **Emote = swap hands.** Bedrock players use any emote to swap main hand and off hand, like Java's F key (torch in the off hand!).
+- **Automatic router setup (UPnP)** so friends outside your house can join when your router allows it.
+- **Safe by design.** Your world is published as friends-only. Sign-in uses Microsoft's own code page; your password never touches Minecraft or this mod, and the sign-in is stored encrypted. The mod never reads, adds or removes friends.
+- **118 languages**, including English, Spanish, Portuguese, French, German, Russian, Chinese, Japanese and Korean.
+- **Dedicated servers too.** Drop it on a Fabric server and run `/multicrossplay link` once.
+
+![Esc, Open to LAN, that's it](https://raw.githubusercontent.com/faustimangoYT/multicrossplay/main/branding/gallery/02-one-click-open-to-lan.png)
+
+**Which file do I download?**
+
+| Your Minecraft Java | File | Java |
+|---|---|---|
+| 26.4, 26.4.1 | `MultiCrossPlay-1.0.0+mc26.4.jar` | 25 |
+| 26.3 | `MultiCrossPlay-1.0.0+mc26.3.jar` | 25 |
+| 26.2 | `MultiCrossPlay-1.0.0+mc26.2.jar` | 25 |
+| 26.1, 26.1.1, 26.1.2 | `MultiCrossPlay-1.0.0+mc26.1.2.jar` | 25 |
+| 1.21.11 | `MultiCrossPlay-1.0.0+mc1.21.11.jar` | 21 |
+
+Each file already contains everything it needs (Geyser, Floodgate, MCXboxBroadcast and, for 1.21.11 to 26.3, ViaFabric). The only other mod you need is Fabric API.
+
+**FAQ**
+
+- **Do my friends need an Xbox Game Pass or a Realms subscription?** No. Joining a friend's world needs only what Bedrock normally needs on that console (on Switch and PlayStation, the online subscription of that console).
+- **Do I need to own Bedrock?** No. You need a free Microsoft/Xbox account to link once. Your friends use their own Bedrock.
+- **Is my world public?** No. It is never listed publicly: it shows up only for your Xbox friends and for players on your own network, and only while it is open to LAN.
+- **Does it work with other mods?** Yes, it works with most Fabric mods. Content that exists only in a mod may look different for Bedrock players.
+- **Does it change my world?** No. Close LAN or leave the world and crossplay stops.
+
+**Found a bug or have an idea?** Open an issue on [GitHub](https://github.com/faustimangoYT/multicrossplay/issues) or visit the [website](https://multicrossplay.netlify.app).
+
+**Credits.** Built on the great work of [GeyserMC](https://geysermc.org) (Geyser, Floodgate), [MCXboxBroadcast](https://github.com/MCXboxBroadcast/Broadcaster) by rtm516 and [ViaFabric/ViaVersion](https://github.com/ViaVersion). Full licenses and credits are inside the mod (Settings → Credits & licenses) and on GitHub. MultiCrossPlay++ is free and open source (GPL-3.0). Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
