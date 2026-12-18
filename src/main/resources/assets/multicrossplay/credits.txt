@@ -1,0 +1,37 @@
+MultiCrossPlay++
+Copyright (C) 2026 faustimangoYT
+Free software under the GNU General Public License v3.0, with ABSOLUTELY NO WARRANTY.
+Source code: https://github.com/faustimangoYT/MultiCrossPlay
+
+Not an official Minecraft product. Not approved by or associated with Mojang, Microsoft or GeyserMC.
+
+Made possible by:
+
+Geyser - GeyserMC (MIT License)
+  The bridge that lets Bedrock Edition join Java Edition. Bundled, with a small patch for Java 26.4 and 26.4.1.
+  https://geysermc.org
+
+Floodgate - GeyserMC (MIT License)
+  Lets Bedrock players join with their Xbox account, without a Java account.
+  https://github.com/GeyserMC/Floodgate-Modded
+
+MCXboxBroadcast - rtm516 and contributors (GPL-3.0)
+  Shows the game in the Bedrock Friends tab. Bundled in a minimal mode that never touches your friends list.
+  https://github.com/MCXboxBroadcast/Broadcaster
+
+CloudburstMC Protocol, Network, NBT and Math (Apache-2.0 / MIT)
+  Bedrock protocol and NetherNet networking.
+  https://github.com/CloudburstMC
+
+MinecraftAuth - RaphiMC (LGPL-3.0)
+  Microsoft and Xbox sign-in.
+  https://github.com/RaphiMC/MinecraftAuth
+
+Methanol (MIT), Java-WebSocket (MIT), Lenni0451 Commons (MIT),
+jose4j (Apache-2.0), ExpiringMap (Apache-2.0), Jackson Annotations (Apache-2.0)
+
+Mod Menu - TerraformersMC (optional, MIT)
+Fabric Loader and Fabric API - FabricMC (Apache-2.0)
+
+Full license texts are inside the mod jar, in META-INF/licenses/.
+"Minecraft" and "Xbox" are trademarks of Microsoft.

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "multicrossplay-gametest",
+  "version": "1.0.0",
+  "name": "MultiCrossPlay++ client tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["io.github.faustimangoyt.multicrossplay.gametest.OpenToLanClientTest"]
+  },
+  "depends": { "multicrossplay": "*" }
+}

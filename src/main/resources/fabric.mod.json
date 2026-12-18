@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "multicrossplay",
+  "version": "${version}",
+  "name": "MultiCrossPlay++",
+  "description": "Java and Bedrock in the same world: open your singleplayer world in one click and friends on Xbox, PlayStation, Nintendo Switch, phones, tablets and Windows join it from their Bedrock Friends tab, playing the Java world by Java's rules. Bundles Geyser, Floodgate and a minimal MCXboxBroadcast core. Not an official Minecraft product.",
+  "authors": [
+    "faustimangoYT"
+  ],
+  "contributors": [
+    "GeyserMC (Geyser, Floodgate)",
+    "rtm516 and contributors (MCXboxBroadcast)",
+    "CloudburstMC (Bedrock protocol, NetherNet)",
+    "RaphiMC (MinecraftAuth)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/faustimangoYT/MultiCrossPlay",
+    "sources": "https://github.com/faustimangoYT/MultiCrossPlay",
+    "issues": "https://github.com/faustimangoYT/MultiCrossPlay/issues"
+  },
+  "license": "GPL-3.0-only",
+  "icon": "assets/multicrossplay/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "preLaunch": [
+      "io.github.faustimangoyt.multicrossplay.MultiCrossPlayPreLaunch"
+    ],
+    "main": [
+      "io.github.faustimangoyt.multicrossplay.MultiCrossPlay"
+    ],
+    "client": [
+      "io.github.faustimangoyt.multicrossplay.client.MultiCrossPlayClient"
+    ],
+    "modmenu": [
+      "io.github.faustimangoyt.multicrossplay.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "multicrossplay.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_range}",
+    "java": ">=25",
+    "geyser-fabric": "2.12.2-mcp.1",
+    "floodgate": "2.2.8-mcp.1"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+                "modmenu.github_releases": "https://github.com/faustimangoYT/MultiCrossPlay/releases"
+      }
+    }
+  }
+}

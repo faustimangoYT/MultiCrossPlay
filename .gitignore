@@ -1,0 +1,33 @@
+# Build output and caches
+build/
+*/build/
+.gradle/
+out/
+run/
+bin/
+
+# Locally built bundled mods (rebuild with scripts/build-deps.sh; release jars are on GitHub Releases)
+libs/*.jar
+libs/maven/
+
+# IDEs and OS files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Never commit secrets or local accounts
+.env
+.env.*
+*.pem
+*.key
+*.p12
+xbox-account.*
+floodgate-key.sha256
+multicrossplay-xbox/

@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.0 (Minecraft Java 26.4 and 26.4.1)
+
+First release.
+
+- **Open to LAN, for every edition:** a one-click "Open to LAN" button in the pause menu, and the vanilla World Options LAN switch. Both let Bedrock players join the Java world.
+- **Bedrock Friends tab:** link your Xbox account once and your Xbox friends anywhere in the world see "playing in a world" and join with one tap, on Xbox, PlayStation, Nintendo Switch, phones, tablets and Windows. They install nothing.
+- **Follow me to servers:** on a server that runs Geyser, your Xbox friends can follow you from their Friends tab.
+- **Java rules for everyone:** Bedrock players play the Java world by Java's rules: Java-only blocks and items, the Java attack cooldown, every Java command, no Bedrock-only scaffolding bridging, and building above the Nether roof.
+- **Xbox achievements** keep unlocking for Bedrock players; players who join in Creative get none (like Bedrock itself).
+- **Private and safe by default:** your world is published as a friends-only game; nothing is exposed to the Internet by IP; the Xbox sign-in is encrypted (Windows DPAPI, AES-256-GCM elsewhere); no telemetry, no IP logging.
+- **Minimal Xbox footprint:** never reads or changes your friends list, never sends invites or friend requests; the session exists only while you host.
+- **Dedicated servers:** `/multicrossplay link | unlink | status` for operators.
+- Settings screen (Mod Menu or `/multicrossplay`), translated into English and Spanish (es_UY, es_AR, es_ES, es_MX, es_CL, es_EC, es_VE).

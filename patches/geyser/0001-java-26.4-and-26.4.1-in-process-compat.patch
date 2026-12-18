@@ -1,0 +1,499 @@
+diff --git a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java
+index c99c180..aef71d5 100644
+--- a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java
++++ b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModBootstrap.java
+@@ -91,13 +91,26 @@ public abstract class GeyserModBootstrap implements GeyserBootstrap {
+             return;
+         }
+ 
+-        if (GeyserImpl.getInstance().isReloading()) {
++        if (!GeyserModHooks.shouldStart.getAsBoolean()) {
++            geyserLogger.info("Geyser start skipped: disabled by a mod hook");
++            return;
++        }
++
++        if (GeyserImpl.getInstance().isReloading() || GeyserModHooks.reloadConfigBeforeStart) {
+             geyserConfig = loadConfig(GeyserPluginConfig.class);
+             if (geyserConfig == null) {
++                GeyserModHooks.runSafely(GeyserModHooks.startFailed, geyserLogger);
+                 return;
+             }
+         }
+ 
++        // Announce the protocol the server in this process really speaks (26.4 = 778, 26.4.1 = 779)
++        int serverProtocol = net.minecraft.SharedConstants.getProtocolVersion();
++        if (!org.geysermc.geyser.network.JavaProtocolCompat.setTargetProtocol(serverProtocol)) {
++            geyserLogger.warning("Java protocol " + serverProtocol + " is not known to be wire-compatible with this Geyser build ("
++                + org.geysermc.geyser.network.JavaProtocolCompat.NATIVE_PROTOCOL + "); Bedrock players may not be able to join.");
++        }
++
+         GeyserImpl.start();
+ 
+         if (!geyserConfig.motd().integratedPingPassthrough()) {
+@@ -108,6 +121,8 @@ public abstract class GeyserModBootstrap implements GeyserBootstrap {
+ 
+         // No need to re-register commands, or try to re-inject
+         if (GeyserImpl.getInstance().isReloading()) {
++            // A reload stopped Geyser (afterStop already ran): tell the embedding mod it is back, or that it failed
++            GeyserModHooks.runSafely(geyser.isEnabled() ? GeyserModHooks.afterStart : GeyserModHooks.startFailed, geyserLogger);
+             return;
+         }
+ 
+@@ -119,19 +134,31 @@ public abstract class GeyserModBootstrap implements GeyserBootstrap {
+         if (isServer()) {
+             this.geyserInjector.initializeLocalChannel(this);
+         }
++
++        if (geyser.isEnabled()) {
++            GeyserModHooks.runSafely(GeyserModHooks.afterStart, geyserLogger);
++        } else {
++            GeyserModHooks.runSafely(GeyserModHooks.startFailed, geyserLogger);
++        }
+     }
+ 
+     @Override
+     public void onGeyserDisable() {
+-        if (geyser != null) {
++        // Can run twice in a row on Java 26.4+: once when LAN hosting stops, again when the world closes
++        if (geyser != null && geyser.isEnabled()) {
+             geyser.disable();
++            GeyserModHooks.runSafely(GeyserModHooks.afterStop, geyserLogger);
+         }
+     }
+ 
+     @Override
+     public void onGeyserShutdown() {
+         if (geyser != null) {
++            boolean wasEnabled = geyser.isEnabled();
+             geyser.shutdown();
++            if (wasEnabled) {
++                GeyserModHooks.runSafely(GeyserModHooks.afterStop, geyserLogger);
++            }
+             geyser = null;
+         }
+         if (geyserInjector != null) {
+diff --git a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModHooks.java b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModHooks.java
+new file mode 100644
+index 0000000..d61edc1
+--- /dev/null
++++ b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/GeyserModHooks.java
+@@ -0,0 +1,61 @@
++/*
++ * Copyright (c) 2026 faustimangoYT (MultiCrossPlay++), under the MIT License below, like the rest of Geyser.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy
++ * of this software and associated documentation files (the "Software"), to deal
++ * in the Software without restriction, including without limitation the rights
++ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++ * copies of the Software, and to permit persons to whom the Software is
++ * furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++ * THE SOFTWARE.
++ *
++ * @author GeyserMC
++ * @link https://github.com/GeyserMC/Geyser
++ */
++
++package org.geysermc.geyser.platform.mod;
++
++import java.util.function.BooleanSupplier;
++
++/**
++ * Hooks for mods that bundle Geyser and drive it (for example MultiCrossPlay++).
++ * All hooks default to Geyser's normal behaviour.
++ */
++public final class GeyserModHooks {
++    /** Asked every time Geyser would start; return false to keep it off (e.g. the user disabled crossplay). */
++    public static volatile BooleanSupplier shouldStart = () -> true;
++    /** Runs after Geyser started successfully and its Bedrock listener is up. */
++    public static volatile Runnable afterStart = () -> {};
++    /** Runs after Geyser stopped (LAN closed, world closed or server stopped). */
++    public static volatile Runnable afterStop = () -> {};
++    /** Runs when Geyser tried to start but is not running afterwards (for example its Bedrock port could not be bound). */
++    public static volatile Runnable startFailed = () -> {};
++    /**
++     * When true, Geyser reloads its config right before every start (after {@link #shouldStart}), so overrides set
++     * by the hook (for example a free port picked when the world is opened) apply to this start.
++     */
++    public static volatile boolean reloadConfigBeforeStart = false;
++    /** When true, Geyser does not post its own "started on port" chat message in singleplayer. */
++    public static volatile boolean suppressIntegratedStartMessage = false;
++
++    private GeyserModHooks() {
++    }
++
++    static void runSafely(Runnable hook, GeyserModLogger logger) {
++        try {
++            hook.run();
++        } catch (Throwable t) {
++            logger.error("A Geyser mod hook failed", t);
++        }
++    }
++}
+diff --git a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java
+index a14b0a6..dfe8d1a 100644
+--- a/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java
++++ b/bootstrap/mod/src/main/java/org/geysermc/geyser/platform/mod/mixin/client/IntegratedServerMixin.java
+@@ -32,6 +32,7 @@ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.world.level.GameType;
+ import org.geysermc.geyser.GeyserImpl;
+ import org.geysermc.geyser.platform.mod.GeyserModBootstrap;
++import org.geysermc.geyser.platform.mod.GeyserModHooks;
+ import org.geysermc.geyser.platform.mod.GeyserServerPortGetter;
+ import org.geysermc.geyser.text.GeyserLocale;
+ import org.spongepowered.asm.mixin.Final;
+@@ -59,13 +60,27 @@ public class IntegratedServerMixin implements GeyserServerPortGetter {
+             instance.onGeyserEnable();
+             // Ensure player locale has been loaded, in case it's different from Java system language
+             GeyserLocale.loadGeyserLocale(this.minecraft.options.languageCode);
+-            // Give indication that Geyser is loaded
++            // Give indication that Geyser is loaded (unless a bundling mod shows its own message)
++            if (GeyserModHooks.suppressIntegratedStartMessage || GeyserImpl.getInstance() == null || !GeyserImpl.getInstance().isEnabled()) {
++                return;
++            }
+             Objects.requireNonNull(this.minecraft.player);
+             this.minecraft.player.sendSystemMessage(Component.literal(GeyserLocale.getPlayerLocaleString("geyser.core.start.ip_suppressed",
+                     this.minecraft.options.languageCode, String.valueOf(GeyserImpl.getInstance().bedrockListener().port()))));
+         }
+     }
+ 
++    @Inject(method = "unpublishServer()Z", at = @At("RETURN"))
++    private void onCloseLan(CallbackInfoReturnable<Boolean> cir) {
++        if (cir.getReturnValueZ()) {
++            // Java 26.4+ can stop hosting without closing the world: stop Geyser with it
++            GeyserModBootstrap instance = GeyserModBootstrap.getInstance();
++            if (instance.getGeyser() != null) {
++                instance.onGeyserDisable();
++            }
++        }
++    }
++
+     @Override
+     public int geyser$getServerPort() {
+         return this.publishedPort;
+diff --git a/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java b/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java
+index 6f2eeb9..fb3132d 100644
+--- a/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java
++++ b/core/src/main/java/org/geysermc/geyser/configuration/ConfigLoader.java
+@@ -183,7 +183,7 @@ public final class ConfigLoader {
+ 
+         // Like the transformer, environment overrides are applied after saving so that they aren't written to file.
+         // They are applied first so that platform transformers (e.g. standalone command line arguments) take priority.
+-        boolean modified = EnvironmentOverrides.apply(newRoot, platformExcluded, environment,
++        boolean modified = EnvironmentOverrides.apply(newRoot, platformExcluded, GeyserConfigOverrides.merge(environment),
+             bootstrap == null ? null : bootstrap.getGeyserLogger());
+ 
+         if (transformer != null) {
+diff --git a/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfigOverrides.java b/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfigOverrides.java
+new file mode 100644
+index 0000000..62b14ce
+--- /dev/null
++++ b/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfigOverrides.java
+@@ -0,0 +1,92 @@
++/*
++ * Copyright (c) 2026 faustimangoYT (MultiCrossPlay++), under the MIT License below, like the rest of Geyser.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy
++ * of this software and associated documentation files (the "Software"), to deal
++ * in the Software without restriction, including without limitation the rights
++ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++ * copies of the Software, and to permit persons to whom the Software is
++ * furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++ * THE SOFTWARE.
++ *
++ * @author GeyserMC
++ * @link https://github.com/GeyserMC/Geyser
++ */
++
++package org.geysermc.geyser.configuration;
++
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
++
++/**
++ * Config overrides set from code by a mod or plugin that embeds Geyser in the same process.
++ * <p>
++ * They use exactly the same keys as the {@code GEYSER_*} environment variables (for example {@code GEYSER_BEDROCK_PORT})
++ * and are applied before them (a {@code GEYSER_*} environment variable always wins), so the user's config file is never
++ * rewritten. Set them before Geyser loads its config.
++ */
++public final class GeyserConfigOverrides {
++    private static final Map<String, String> OVERRIDES = new ConcurrentHashMap<>();
++
++    private GeyserConfigOverrides() {
++    }
++
++    /**
++     * @param key a {@code GEYSER_*} key, e.g. {@code GEYSER_JAVA_AUTH_TYPE}
++     * @param value the value, as it would be written in an environment variable
++     */
++    public static void set(String key, String value) {
++        if (key == null || !key.startsWith("GEYSER_") || value == null) {
++            throw new IllegalArgumentException("Invalid Geyser config override: " + key);
++        }
++        OVERRIDES.put(key, value);
++    }
++
++    public static void remove(String key) {
++        OVERRIDES.remove(key);
++    }
++
++    public static void clear() {
++        OVERRIDES.clear();
++    }
++
++    /**
++     * Optional per-player decision for Xbox achievements, set by an embedding mod. It receives the session and the
++     * value from the config and returns whether achievements stay enabled for that player.
++     */
++    public static volatile java.util.function.BiPredicate<org.geysermc.geyser.session.GeyserSession, Boolean> achievementsPolicy =
++        (session, configured) -> configured;
++
++    public static boolean achievementsEnabled(org.geysermc.geyser.session.GeyserSession session, boolean configured) {
++        try {
++            return achievementsPolicy.test(session, configured);
++        } catch (RuntimeException e) {
++            return configured;
++        }
++    }
++
++    /**
++     * @return the programmatic overrides with the process environment applied on top
++     */
++    static Map<String, String> merge(Map<String, String> environment) {
++        if (OVERRIDES.isEmpty()) {
++            return environment;
++        }
++        // Environment variables set by the server admin win over defaults set by an embedding mod
++        Map<String, String> merged = new HashMap<>(OVERRIDES);
++        merged.putAll(environment);
++        return Collections.unmodifiableMap(merged);
++    }
++}
+diff --git a/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java b/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java
+index 02c016b..856d780 100644
+--- a/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java
++++ b/core/src/main/java/org/geysermc/geyser/level/gamerule/GameRuleHandler.java
+@@ -31,6 +31,7 @@ import net.kyori.adventure.key.Key;
+ import net.kyori.adventure.text.Component;
+ import org.geysermc.cumulus.form.CustomForm;
+ import org.geysermc.geyser.GeyserImpl;
++import org.geysermc.geyser.network.JavaProtocolCompat;
+ import org.geysermc.geyser.registry.Registries;
+ import org.geysermc.geyser.session.GeyserSession;
+ import org.geysermc.geyser.text.MinecraftLocale;
+@@ -106,7 +107,15 @@ public class GameRuleHandler {
+                     handleUpdate(entry.getKey(), entry.getValue(), result.next(), responses);
+                 }
+                 if (session.getOpPermissionLevel() >= 2 && !responses.isEmpty()) {
+-                    session.sendDownstreamGamePacket(new ServerboundSetGameRulePacket(responses));
++                    if (JavaProtocolCompat.gameRulesAsCommands()) {
++                        // Java 26.4.1+ sends game rules as registry ids; commands are equivalent and version-independent.
++                        // Keys and values were parsed and validated above, so they never contain spaces or extra arguments.
++                        for (Map.Entry<Key, String> response : responses.entrySet()) {
++                            session.sendCommandPacket(JavaProtocolCompat.gameRuleCommand(response.getKey().asString(), response.getValue()));
++                        }
++                    } else {
++                        session.sendDownstreamGamePacket(new ServerboundSetGameRulePacket(responses));
++                    }
+                 }
+                 state = State.NOT_REQUESTED;
+             });
+diff --git a/core/src/main/java/org/geysermc/geyser/network/JavaProtocolCompat.java b/core/src/main/java/org/geysermc/geyser/network/JavaProtocolCompat.java
+new file mode 100644
+index 0000000..1dff8ba
+--- /dev/null
++++ b/core/src/main/java/org/geysermc/geyser/network/JavaProtocolCompat.java
+@@ -0,0 +1,96 @@
++/*
++ * Copyright (c) 2026 faustimangoYT (MultiCrossPlay++), under the MIT License below, like the rest of Geyser.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy
++ * of this software and associated documentation files (the "Software"), to deal
++ * in the Software without restriction, including without limitation the rights
++ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++ * copies of the Software, and to permit persons to whom the Software is
++ * furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++ * THE SOFTWARE.
++ *
++ * @author GeyserMC
++ * @link https://github.com/GeyserMC/Geyser
++ */
++
++package org.geysermc.geyser.network;
++
++import org.checkerframework.checker.nullness.qual.NonNull;
++
++/**
++ * Lets one Geyser build talk to every Java release that shares its wire format.
++ * <p>
++ * MCProtocolLib is built for Java 26.4 (protocol 778). Java 26.4.1 (protocol 779) changed exactly one
++ * packet on the wire: {@code ServerboundSetGameRulePacket} now sends each game rule as a registry id
++ * ({@code ByteBufCodecs.holderRegistry}) instead of its resource location. Every other packet is
++ * byte-for-byte identical (verified by diffing the 26.4 and 26.4.1 client jars class by class).
++ * <p>
++ * When Geyser runs inside the Minecraft server process (Fabric / NeoForge), the mod bootstrap tells this
++ * class which protocol the server really speaks, so the handshake announces that version and game rule
++ * edits are sent as {@code /gamerule} commands, which every compatible release accepts.
++ */
++public final class JavaProtocolCompat {
++    /** Protocol MCProtocolLib encodes natively (Java 26.4). */
++    public static final int NATIVE_PROTOCOL = 778;
++    /** First protocol that encodes game rules as registry ids (Java 26.4.1). */
++    public static final int REGISTRY_ID_GAME_RULES_PROTOCOL = 779;
++
++    private static volatile int targetProtocol = -1;
++
++    private JavaProtocolCompat() {
++    }
++
++    /**
++     * @param protocol the protocol version of the server Geyser is running inside of
++     * @return true if the protocol is wire-compatible and is now used, false if it was ignored
++     */
++    public static boolean setTargetProtocol(int protocol) {
++        if (!isCompatible(protocol)) {
++            targetProtocol = -1;
++            return false;
++        }
++        targetProtocol = protocol;
++        return true;
++    }
++
++    public static void reset() {
++        targetProtocol = -1;
++    }
++
++    public static boolean isCompatible(int protocol) {
++        return protocol == NATIVE_PROTOCOL || protocol == REGISTRY_ID_GAME_RULES_PROTOCOL;
++    }
++
++    /**
++     * @param encodedProtocol the protocol MCProtocolLib put in the handshake
++     * @return the protocol to announce to the Java server
++     */
++    public static int handshakeProtocol(int encodedProtocol) {
++        int target = targetProtocol;
++        return target == -1 || encodedProtocol != NATIVE_PROTOCOL ? encodedProtocol : target;
++    }
++
++    /**
++     * @return true if game rule changes must be sent as commands instead of {@code ServerboundSetGameRulePacket}
++     */
++    public static boolean gameRulesAsCommands() {
++        return targetProtocol >= REGISTRY_ID_GAME_RULES_PROTOCOL;
++    }
++
++    /**
++     * Builds a {@code gamerule} command (without the leading slash) for a key and a value that Geyser already validated.
++     */
++    public static @NonNull String gameRuleCommand(@NonNull String key, @NonNull String value) {
++        return "gamerule " + key + " " + value;
++    }
++}
+diff --git a/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java b/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java
+index 15966f4..cb5c82b 100644
+--- a/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java
++++ b/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java
+@@ -162,6 +162,12 @@ public final class NetherNetServer implements EventRegistrar {
+     private volatile boolean builtinStun;
+     private EventLoopGroup inbuiltEventLoopGroup;
+     private volatile Channel inbuiltChannel;
++
++    /** @return true while the built-in signaling channel is accepting joins (used by embedding mods). */
++    public boolean isBuiltinSignalingActive() {
++        Channel channel = inbuiltChannel;
++        return channel != null && channel.isActive();
++    }
+     private NetherNetChannelInitialiser inbuiltInitialiser;
+ 
+     public NetherNetServer(GeyserImpl geyser) {
+diff --git a/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java b/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java
+index df9544c..c668703 100644
+--- a/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java
++++ b/core/src/main/java/org/geysermc/geyser/session/GeyserSession.java
+@@ -1007,7 +1007,8 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
+         upstream.sendPacket(playStatusPacket);
+ 
+         SetCommandsEnabledPacket setCommandsEnabledPacket = new SetCommandsEnabledPacket();
+-        setCommandsEnabledPacket.setCommandsEnabled(!geyser.config().gameplay().xboxAchievementsEnabled());
++        setCommandsEnabledPacket.setCommandsEnabled(!org.geysermc.geyser.configuration.GeyserConfigOverrides.achievementsEnabled(this,
++            geyser.config().gameplay().xboxAchievementsEnabled()));
+         upstream.sendPacket(setCommandsEnabledPacket);
+ 
+         UpdateAttributesPacket attributesPacket = new UpdateAttributesPacket();
+@@ -2068,7 +2069,10 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
+         startGamePacket.setLevelGameType(GameType.SURVIVAL);
+         startGamePacket.setDifficulty(1);
+         startGamePacket.setDefaultSpawn(Vector3i.ZERO);
+-        startGamePacket.setAchievementsDisabled(!geyser.config().gameplay().xboxAchievementsEnabled());
++        // Embedding mods may decide per player (for example: achievements on, except for players in Creative)
++        boolean achievements = org.geysermc.geyser.configuration.GeyserConfigOverrides.achievementsEnabled(this,
++            geyser.config().gameplay().xboxAchievementsEnabled());
++        startGamePacket.setAchievementsDisabled(!achievements);
+         startGamePacket.setCurrentTick(-1);
+         startGamePacket.setEduEditionOffers(0);
+         startGamePacket.setEduFeaturesEnabled(false);
+@@ -2078,7 +2082,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
+         startGamePacket.setBroadcastingToLan(true);
+         startGamePacket.setPlatformBroadcastMode(GamePublishSetting.PUBLIC);
+         startGamePacket.setXblBroadcastMode(GamePublishSetting.PUBLIC);
+-        startGamePacket.setCommandsEnabled(!geyser.config().gameplay().xboxAchievementsEnabled());
++        startGamePacket.setCommandsEnabled(!achievements);
+         startGamePacket.setTexturePacksRequired(false);
+         startGamePacket.setBonusChestEnabled(false);
+         startGamePacket.setStartingWithMap(false);
+diff --git a/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java b/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java
+index 8331e71..7e40fe0 100644
+--- a/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java
++++ b/core/src/main/java/org/geysermc/geyser/session/GeyserSessionAdapter.java
+@@ -46,6 +46,7 @@ import org.geysermc.mcprotocollib.network.event.session.PacketSendingEvent;
+ import org.geysermc.mcprotocollib.network.event.session.SessionAdapter;
+ import org.geysermc.mcprotocollib.network.packet.Packet;
+ import org.geysermc.mcprotocollib.protocol.data.UnexpectedEncryptionException;
++import org.geysermc.geyser.network.JavaProtocolCompat;
+ import org.geysermc.mcprotocollib.protocol.packet.handshake.serverbound.ClientIntentionPacket;
+ 
+ import java.net.ConnectException;
+@@ -118,7 +119,9 @@ public class GeyserSessionAdapter extends SessionAdapter {
+                 address = intentionPacket.getHostname();
+             }
+ 
+-            event.setPacket(intentionPacket.withHostname(address + addressSuffix));
++            event.setPacket(intentionPacket
++                .withHostname(address + addressSuffix)
++                .withProtocolVersion(JavaProtocolCompat.handshakeProtocol(intentionPacket.getProtocolVersion())));
+         }
+     }
+ 
