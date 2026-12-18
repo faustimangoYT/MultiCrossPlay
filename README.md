@@ -5,13 +5,20 @@
 <h1 align="center">MultiCrossPlay++</h1>
 
 <p align="center">
-  <b>Your Java world, open to every Bedrock friend.</b><br>
-  Xbox · PlayStation · Nintendo Switch · Phones &amp; tablets · Windows: they join from their Friends tab and install nothing.
+  <b>Minecraft Java + Bedrock crossplay mod for Fabric. No server needed.</b><br>
+  Press <b>Esc → Open to LAN</b> and your friends on Xbox · PlayStation · Nintendo Switch · Phones &amp; tablets · Windows join from their Friends tab. They install nothing. No Realms, no Hamachi, no IP to type.
+</p>
+
+<p align="center">
+  <a href="https://multicrossplay.netlify.app/"><b>Website</b></a> ·
+  <a href="https://github.com/faustimangoYT/multicrossplay/tree/main/releases"><b>Download</b></a> ·
+  Modrinth and CurseForge pages in review ·
+  <a href="https://github.com/faustimangoYT/multicrossplay/issues">Report a problem</a>
 </p>
 
 <p align="center">
   Minecraft Java <b>1.21.11</b> · <b>26.1–26.1.2</b> · <b>26.2</b> · <b>26.3</b> · <b>26.4–26.4.1</b> · Fabric · <a href="LICENSE">GPL-3.0</a><br>
-  Bedrock friends always on the latest Bedrock version (26.70 / 26.71)
+  Speaks the current Bedrock version (26.70 / 26.71)
 </p>
 
 ---

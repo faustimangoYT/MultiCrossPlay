@@ -2,7 +2,7 @@
 
 **Play your Java world with friends on Switch, Xbox, PlayStation, phones and Windows. Only you install a mod. They install nothing.**
 
-Press **Esc → Open to LAN** and your singleplayer world is open to Minecraft Bedrock Edition. Your Xbox friends see it in their **Friends tab** and join with one tap, from anywhere in the world. No server to rent, no IP or port to type, no Geyser setup, no config files.
+Press **Esc → Open to LAN** and your singleplayer world is open to Minecraft Bedrock Edition. Your Xbox friends see it in their **Friends tab** and join with one tap, at home or on a different Wi-Fi. No server to rent, no Realms, no Hamachi, no IP or port to type, no Geyser setup, no config files.
 
 **How it works, in 3 steps**
 
@@ -15,7 +15,7 @@ Players on your own network also see it under **LAN Games** right away, even wit
 **Why people use it**
 
 - **Zero setup for your friends.** Consoles and phones cannot install mods; they don't need to. They join from the normal Bedrock menu.
-- **Always the newest Bedrock.** Bedrock updates itself and can't go back, so every file speaks the latest Bedrock version.
+- **Speaks the current Bedrock.** Every file speaks Bedrock 26.70 and 26.71, the version consoles and phones run today. When Bedrock updates, update the mod.
 - **Java gameplay for everyone.** It is your Java world: Java blocks, mobs, redstone, commands and datapacks. Bedrock players play by Java rules.
 - **Xbox achievements stay on** for Bedrock players (except in Creative, same as Bedrock).
 - **Emote = swap hands.** Bedrock players use any emote to swap main hand and off hand, like Java's F key (torch in the off hand!).
@@ -40,11 +40,15 @@ Each file already contains everything it needs (Geyser, Floodgate, MCXboxBroadca
 
 **FAQ**
 
+- **Can I play Minecraft Java with friends on Bedrock?** Yes. Install MultiCrossPlay++ on Java, open your world to LAN, and friends on Switch, Xbox, PlayStation, phones, tablets and Windows join from their Friends tab. Geyser and Floodgate are already inside.
+- **Do I need a server, Aternos or Realms?** No. Your singleplayer world is the server while it is open to LAN. The same mod also works on a Fabric server if you have one.
+- **Does it work on different Wi-Fi, without port forwarding or Hamachi?** Yes, through the Xbox Friends tab. The mod asks your router to open what it needs (UPnP), which works on most home routers.
+- **Is it free?** Yes, free and open source (GPL-3.0).
 - **Do my friends need an Xbox Game Pass or a Realms subscription?** No. Joining a friend's world needs only what Bedrock normally needs on that console (on Switch and PlayStation, the online subscription of that console).
 - **Do I need to own Bedrock?** No. You need a free Microsoft/Xbox account to link once. Your friends use their own Bedrock.
 - **Is my world public?** No. It is never listed publicly: it shows up only for your Xbox friends and for players on your own network, and only while it is open to LAN.
 - **Does it work with other mods?** Yes, it works with most Fabric mods. Content that exists only in a mod may look different for Bedrock players.
-- **Does it change my world?** No. Close LAN or leave the world and crossplay stops.
+- **Does it change my world?** No. Close LAN or leave the world and crossplay stops. Your world stays a normal Java world.
 
 **Found a bug or have an idea?** Open an issue on [GitHub](https://github.com/faustimangoYT/multicrossplay/issues) or visit the [website](https://multicrossplay.netlify.app).
 
