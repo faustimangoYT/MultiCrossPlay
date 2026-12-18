@@ -61,12 +61,18 @@ public final class LanActions {
         }
         mc.updateTitle();
 
+        // Back to the game; the one-time Xbox link screen (if needed) is opened by MultiCrossPlayClient for every way of
+        // opening LAN (this button, World Options or /publish)
+        mc.gui.setScreen(null);
+    }
+
+    /** Called once crossplay hosting started, however LAN was opened. */
+    static void onHostingStarted(Minecraft mc) {
         McpConfig config = MultiCrossPlay.config().get();
         XboxService xbox = MultiCrossPlay.runtime().xbox();
-        if (ok && config.crossplayEnabled && config.xboxBroadcast && shouldAskToLink(xbox)) {
-            mc.gui.setScreen(new XboxLinkScreen(null, true));
-        } else {
-            mc.gui.setScreen(null);
+        if (config.crossplayEnabled && config.xboxBroadcast && shouldAskToLink(xbox)) {
+            // A tick later, so it opens after World Options or the pause menu has closed itself
+            mc.execute(() -> mc.execute(() -> mc.gui.setScreen(new XboxLinkScreen(null, true))));
         }
     }
 

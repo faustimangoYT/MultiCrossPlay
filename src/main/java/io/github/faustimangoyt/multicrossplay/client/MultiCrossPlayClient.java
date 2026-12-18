@@ -109,6 +109,7 @@ public final class MultiCrossPlayClient implements ClientModInitializer {
             if (config.xboxBroadcast && !xbox.isSignedIn()) {
                 ClientUi.chat(Component.translatable("multicrossplay.chat.link_needed", linkAction()).withStyle(ChatFormatting.YELLOW));
             }
+            LanActions.onHostingStarted(Minecraft.getInstance());
         }
         if (mode != CrossplayRuntime.Mode.HOSTING && lastMode == CrossplayRuntime.Mode.HOSTING) {
             ClientUi.chat(Component.translatable("multicrossplay.chat.stopped").withStyle(ChatFormatting.GRAY));

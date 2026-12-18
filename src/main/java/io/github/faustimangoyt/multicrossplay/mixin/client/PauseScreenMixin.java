@@ -45,7 +45,7 @@ public abstract class PauseScreenMixin extends Screen {
         if (MultiCrossPlay.config().get().pauseMenuButton && LanActions.canHost(mc)) {
             boolean open = LanActions.isOpen(mc);
             Button button = Button.builder(
-                    Component.translatable(open ? "multicrossplay.button.close_lan" : "menu.shareToLan"),
+                    Component.translatable(open ? "multicrossplay.button.close_lan" : "multicrossplay.button.open_lan"),
                     pressed -> {
                         if (LanActions.isOpen(mc)) {
                             LanActions.closeLan(mc);

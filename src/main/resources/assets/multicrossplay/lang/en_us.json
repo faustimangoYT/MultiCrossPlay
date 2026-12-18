@@ -1,6 +1,7 @@
 {
   "modmenu.summaryTranslation.multicrossplay": "Crossplay between Java and Bedrock: consoles, phones and PC join your world.",
   "modmenu.descriptionTranslation.multicrossplay": "Open your singleplayer world in one click and Bedrock friends (Xbox, PlayStation, Nintendo Switch, phones, tablets and Windows) join it from their Friends tab. Also lets friends follow you to compatible Geyser servers. Bundles Geyser, Floodgate and a minimal MCXboxBroadcast core.",
+  "multicrossplay.button.open_lan": "Open to LAN",
   "multicrossplay.button.open_lan.tooltip": "Opens this world to LAN and to Bedrock players (consoles, phones and PC).",
   "multicrossplay.button.close_lan": "Close LAN",
   "multicrossplay.button.close_lan.tooltip": "Stops hosting: Java and Bedrock players are disconnected and the world leaves your friends' lists.",
@@ -70,5 +71,7 @@
   "multicrossplay.chat.start_failed": "Bedrock players cannot join: port %s is used by another program. Change it with /multicrossplay and open the world again.",
   "multicrossplay.settings.achievements": "Xbox achievements for Bedrock players",
   "multicrossplay.settings.achievements.tooltip": "Bedrock players keep unlocking achievements in your world (decided when each player joins; players in Creative get none). Java commands still work for them by typing /command, but Bedrock hides its command autocomplete.",
-  "multicrossplay.link.privacy.other": "Your password only goes to Microsoft. The sign-in is stored encrypted in your user folder (readable only by your user). MultiCrossPlay++ never touches your friends list."
+  "multicrossplay.link.privacy.other": "Your password only goes to Microsoft. The sign-in is stored encrypted in your user folder (readable only by your user). MultiCrossPlay++ never touches your friends list.",
+  "multicrossplay.world_options.button": "Crossplay (MultiCrossPlay++)...",
+  "multicrossplay.world_options.button.tooltip": "Bedrock crossplay and Xbox Friends tab settings. Turning LAN on here also lets your Xbox friends join from Bedrock."
 }

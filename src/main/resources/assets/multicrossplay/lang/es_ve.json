@@ -1,6 +1,7 @@
 {
   "modmenu.summaryTranslation.multicrossplay": "Crossplay entre Java y Bedrock: consolas, celulares y PC entran a tu mundo.",
   "modmenu.descriptionTranslation.multicrossplay": "Abre tu mundo de un jugador con un toque y tus amigos de Bedrock (Xbox, PlayStation, Nintendo Switch, celulares, tablets y Windows) entran desde su pestaña Amigos. También te pueden seguir a servidores compatibles con Geyser. Incluye Geyser, Floodgate y un núcleo mínimo de MCXboxBroadcast.",
+  "multicrossplay.button.open_lan": "Abrir el LAN",
   "multicrossplay.button.open_lan.tooltip": "Abre este mundo en LAN y para jugadores de Bedrock (consolas, celulares y PC).",
   "multicrossplay.button.close_lan": "Cerrar LAN",
   "multicrossplay.button.close_lan.tooltip": "Deja de alojar: se desconecta a los jugadores de Java y Bedrock y el mundo sale de la lista de tus amigos.",
@@ -70,5 +71,7 @@
   "multicrossplay.chat.start_failed": "Los jugadores de Bedrock no pueden entrar: otro programa usa el puerto %s. Cámbialo con /multicrossplay y vuelve a abrir el mundo.",
   "multicrossplay.settings.achievements": "Logros de Xbox para jugadores de Bedrock",
   "multicrossplay.settings.achievements.tooltip": "Los jugadores de Bedrock siguen desbloqueando logros en tu mundo (se decide cuando entra cada uno; en creativo no hay logros). Los comandos de Java les siguen funcionando escribiendo /comando, pero Bedrock oculta el autocompletado.",
-  "multicrossplay.link.privacy.other": "Tu contraseña va solo a Microsoft. La sesión queda cifrada en tu carpeta de usuario (solo tu usuario puede leerla). MultiCrossPlay++ nunca toca tu lista de amigos."
+  "multicrossplay.link.privacy.other": "Tu contraseña va solo a Microsoft. La sesión queda cifrada en tu carpeta de usuario (solo tu usuario puede leerla). MultiCrossPlay++ nunca toca tu lista de amigos.",
+  "multicrossplay.world_options.button": "Crossplay (MultiCrossPlay++)...",
+  "multicrossplay.world_options.button.tooltip": "Ajustes del crossplay con Bedrock y de la pestaña Amigos de Xbox. Al activar LAN aquí, tus amigos de Xbox también pueden entrar desde Bedrock."
 }

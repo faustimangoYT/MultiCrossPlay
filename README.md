@@ -19,7 +19,7 @@
 
 Only **you** install a mod, on Minecraft Java. Then:
 
-1. **Open your world to LAN**, with the new one-click button in the pause menu or the vanilla *World Options → LAN* switch.
+1. **Open your world to LAN**, with the new one-click button in the pause menu or the vanilla *World Options → LAN* switch (World Options also gets a *Crossplay (MultiCrossPlay++)…* button).
 2. Your **Xbox friends, anywhere in the world**, see you in their Bedrock **Friends tab**, just like a Bedrock player hosting a world: *"YourGamertag is playing in a world: Join"*.
 3. They tap **Join** and play in your Java world. No mods, apps, IP addresses or port forwarding on their side.
 
@@ -48,7 +48,9 @@ Bedrock players appear in your world with a `.` before their gamertag (for examp
 3. Start the game, open a world, press **Esc → Open to LAN**.
 4. The first time, link your Xbox account (a Microsoft code page, once). That's it, forever.
 
-Optional: [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings button. Without it, type `/multicrossplay` in chat.
+Settings: *World Options → Crossplay (MultiCrossPlay++)…*, [Mod Menu](https://modrinth.com/mod/modmenu), or `/multicrossplay` in chat.
+
+**Languages:** every language Minecraft offers. English and Spanish are written by hand; the "Open to LAN" button uses Minecraft's own translation in each language; the remaining texts are machine-translated (NLLB-200) and fall back to English wherever a translation could not be validated. Corrections are welcome as pull requests to `src/main/resources/assets/multicrossplay/lang/`.
 
 ## Privacy and safety
 

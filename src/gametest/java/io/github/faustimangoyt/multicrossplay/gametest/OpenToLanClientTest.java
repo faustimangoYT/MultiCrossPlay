@@ -25,7 +25,7 @@ public final class OpenToLanClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             context.takeScreenshot("multicrossplay-pause-menu");
 
-            context.clickScreenButton("menu.shareToLan");
+            context.clickScreenButton("multicrossplay.button.open_lan");
             context.waitTicks(10);
             // First time: the one-time Xbox link screen appears; "Not now" for the test
             if (context.tryClickScreenButton("multicrossplay.link.later")) {

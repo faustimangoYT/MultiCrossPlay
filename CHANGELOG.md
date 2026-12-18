@@ -12,4 +12,5 @@ First release.
 - **Private and safe by default:** your world is published as a friends-only game; nothing is exposed to the Internet by IP; the Xbox sign-in is encrypted (Windows DPAPI, AES-256-GCM elsewhere); no telemetry, no IP logging.
 - **Minimal Xbox footprint:** never reads or changes your friends list, never sends invites or friend requests; the session exists only while you host.
 - **Dedicated servers:** `/multicrossplay link | unlink | status` for operators.
-- Settings screen (Mod Menu or `/multicrossplay`), translated into English and Spanish (es_UY, es_AR, es_ES, es_MX, es_CL, es_EC, es_VE).
+- Settings from World Options (*Crossplay (MultiCrossPlay++)…*), Mod Menu or `/multicrossplay`.
+- Available in every Minecraft language: English and Spanish by hand, the rest machine-translated with English fallback.
