@@ -73,5 +73,7 @@
   "multicrossplay.settings.achievements.tooltip": "Bedrock players keep unlocking achievements in your world (decided when each player joins; players in Creative get none). Java commands still work for them by typing /command, but Bedrock hides its command autocomplete.",
   "multicrossplay.link.privacy.other": "Your password only goes to Microsoft. The sign-in is stored encrypted in your user folder (readable only by your user). MultiCrossPlay++ never touches your friends list.",
   "multicrossplay.world_options.button": "Crossplay (MultiCrossPlay++)...",
-  "multicrossplay.world_options.button.tooltip": "Bedrock crossplay and Xbox Friends tab settings. Turning LAN on here also lets your Xbox friends join from Bedrock."
+  "multicrossplay.world_options.button.tooltip": "Bedrock crossplay and Xbox Friends tab settings. Turning LAN on here also lets your Xbox friends join from Bedrock.",
+  "multicrossplay.settings.emote_offhand": "Emote = swap hands (Bedrock)",
+  "multicrossplay.settings.emote_offhand.tooltip": "Bedrock has no key to swap items between hands (F on Java). With this on, any emote moves the held item to the off hand and back, for example to hold a torch in the left hand. /geyser offhand also works."
 }

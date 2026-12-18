@@ -73,5 +73,7 @@
   "multicrossplay.settings.achievements.tooltip": "Los jugadores de Bedrock siguen desbloqueando logros en tu mundo (se decide cuando entra cada uno; en creativo no hay logros). Los comandos de Java les siguen funcionando escribiendo /comando, pero Bedrock oculta el autocompletado.",
   "multicrossplay.link.privacy.other": "Tu contraseña va solo a Microsoft. La sesión queda cifrada en tu carpeta de usuario (solo tu usuario la puede leer). MultiCrossPlay++ nunca toca tu lista de amigos.",
   "multicrossplay.world_options.button": "Crossplay (MultiCrossPlay++)...",
-  "multicrossplay.world_options.button.tooltip": "Ajustes del crossplay con Bedrock y de la pestaña Amigos de Xbox. Al activar LAN acá, tus amigos de Xbox también pueden entrar desde Bedrock."
+  "multicrossplay.world_options.button.tooltip": "Ajustes del crossplay con Bedrock y de la pestaña Amigos de Xbox. Al activar LAN acá, tus amigos de Xbox también pueden entrar desde Bedrock.",
+  "multicrossplay.settings.emote_offhand": "Emote = cambiar de mano (Bedrock)",
+  "multicrossplay.settings.emote_offhand.tooltip": "Bedrock no tiene tecla para pasar el ítem a la otra mano (la F de Java). Con esto, cualquier emote pasa el ítem a la mano secundaria y de vuelta, por ejemplo para llevar una antorcha en la mano izquierda. /geyser offhand también funciona."
 }

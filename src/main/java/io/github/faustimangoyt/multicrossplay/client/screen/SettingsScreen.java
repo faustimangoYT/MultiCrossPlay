@@ -90,6 +90,7 @@ public final class SettingsScreen extends Screen {
         portRow.addChild(port);
         content.addChild(toggle("multicrossplay.settings.upnp", config.upnp, (c, v) -> c.upnp = v));
         content.addChild(toggle("multicrossplay.settings.achievements", config.bedrockAchievements, (c, v) -> c.bedrockAchievements = v));
+        content.addChild(toggle("multicrossplay.settings.emote_offhand", config.emoteSwapsHands, (c, v) -> c.emoteSwapsHands = v));
 
         // ---- Xbox
         content.addChild(header("multicrossplay.settings.section.xbox"));

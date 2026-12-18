@@ -272,6 +272,13 @@ public final class CrossplayRuntime {
                     listener.onBedrockPlayerJoined(name);
                 }
             });
+            // Java's "swap item with offhand" (F) has no Bedrock key: any emote does it, like on Java (torch in the off hand)
+            GeyserApi.api().eventBus().subscribe(owner, org.geysermc.geyser.api.event.bedrock.ClientEmoteEvent.class, event -> {
+                if (MultiCrossPlay.config().get().emoteSwapsHands
+                    && event.connection() instanceof org.geysermc.geyser.session.GeyserSession session) {
+                    session.requestOffhandSwap();
+                }
+            });
             GeyserApi.api().eventBus().subscribe(owner, SessionDisconnectEvent.class, event -> {
                 String name = event.connection().bedrockUsername();
                 for (Listener listener : listeners) {

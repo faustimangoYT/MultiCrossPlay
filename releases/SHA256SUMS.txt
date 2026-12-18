@@ -1,1 +1,1 @@
-3cff58d3629ea723fe1d69f22d0899233d0192eb653d7b80ec0db4037560df3d  MultiCrossPlay-1.0.0+mc26.4.jar
+eaae515c7a3da44211738d5d178e9af8e1fd6a4318ce663b0a4099c3f59f3f30  MultiCrossPlay-1.0.0+mc26.4.jar

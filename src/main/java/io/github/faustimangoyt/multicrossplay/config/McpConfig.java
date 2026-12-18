@@ -55,6 +55,9 @@ public final class McpConfig {
      */
     public boolean bedrockAchievements = true;
 
+    /** Bedrock has no "swap with off hand" key (Java's F): any emote swaps the main-hand and off-hand items. */
+    public boolean emoteSwapsHands = true;
+
     /** Add the "Open to LAN" button to the pause menu. */
     public boolean pauseMenuButton = true;
 
@@ -127,6 +130,7 @@ public final class McpConfig {
         copy.broadcastServers = broadcastServers;
         copy.upnp = upnp;
         copy.bedrockAchievements = bedrockAchievements;
+        copy.emoteSwapsHands = emoteSwapsHands;
         copy.pauseMenuButton = pauseMenuButton;
         copy.joinToasts = joinToasts;
         copy.serverBedrockPorts = new LinkedHashMap<>(serverBedrockPorts);
