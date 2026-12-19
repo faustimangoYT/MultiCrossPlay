@@ -13,7 +13,12 @@
   <a href="https://multicrossplay.netlify.app/"><b>Website</b></a> ·
   <a href="https://github.com/faustimangoYT/multicrossplay/tree/main/releases"><b>Download</b></a> ·
   Modrinth and CurseForge pages in review ·
-  <a href="https://github.com/faustimangoYT/multicrossplay/issues">Report a problem</a>
+  <a href="https://github.com/faustimangoYT/multicrossplay/issues">Report a problem</a> ·
+  <a href="https://ko-fi.com/Fausti"><b>Support on Ko-fi</b></a>
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/Fausti"><img src="https://img.shields.io/badge/Ko--fi-Support%20MultiCrossPlay%2B%2B-FF5E5B?logo=ko-fi&amp;logoColor=white" alt="Support MultiCrossPlay++ on Ko-fi"></a>
 </p>
 
 <p align="center">
@@ -124,6 +129,12 @@ Optionally, the server can show itself in the Friends tab 24/7 with an Xbox acco
 **Java friends?** Java players join your world the vanilla way (LAN on the same network).
 
 **Minecraft says MultiCrossPlay++ needs `geyser-fabric 2.12.2-mcp.1`, or that it breaks Geyser-Fabric.** Another Geyser or Floodgate jar is in your `mods` folder. Remove it: MultiCrossPlay++ already includes them.
+
+## Support the project
+
+MultiCrossPlay++ is free and always will be. It is made by one person, and every new Bedrock version means updating and testing it again. If it saved you from renting a server, you can say thanks on **[Ko-fi](https://ko-fi.com/Fausti)**. A coffee pays for an evening of updates.
+
+Not able to donate? A star on GitHub, a review, or telling a friend helps just as much.
 
 ## Building from source
 

@@ -15,9 +15,9 @@
     "ViaVersion team (ViaFabric, ViaVersion)"
   ],
   "contact": {
-    "homepage": "https://github.com/faustimangoYT/MultiCrossPlay",
-    "sources": "https://github.com/faustimangoYT/MultiCrossPlay",
-    "issues": "https://github.com/faustimangoYT/MultiCrossPlay/issues"
+    "homepage": "https://multicrossplay.netlify.app/",
+    "sources": "https://github.com/faustimangoYT/multicrossplay",
+    "issues": "https://github.com/faustimangoYT/multicrossplay/issues"
   },
   "license": "GPL-3.0-only",
   "icon": "assets/multicrossplay/icon.png",
@@ -50,7 +50,8 @@
   "custom": {
     "modmenu": {
       "links": {
-                "modmenu.github_releases": "https://github.com/faustimangoYT/MultiCrossPlay/releases"
+        "modmenu.kofi": "https://ko-fi.com/Fausti",
+        "modmenu.github_releases": "https://github.com/faustimangoYT/multicrossplay/tree/main/releases"
       }
     }
   }

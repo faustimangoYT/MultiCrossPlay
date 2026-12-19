@@ -12,6 +12,8 @@ Press **Esc → Open to LAN** and your singleplayer world is open to Minecraft B
 
 Players on your own network also see it under **LAN Games** right away, even without linking Xbox.
 
+[![Support MultiCrossPlay++ on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20the%20mod-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/Fausti)
+
 **Why people use it**
 
 - **Zero setup for your friends.** Consoles and phones cannot install mods; they don't need to. They join from the normal Bedrock menu.
@@ -51,6 +53,8 @@ Each file already contains everything it needs (Geyser, Floodgate, MCXboxBroadca
 - **Can my Java friends join too?** Yes, on the same network, through the normal LAN list. Java friends on another network cannot join through MultiCrossPlay++: it brings in Bedrock players.
 - **My friends don't see my world.** Check that the Xbox link worked (the mod's settings show Linked as your gamertag) and that your Xbox privacy settings let friends see your online status and join your games.
 - **Does it change my world?** It does not convert or lock your world. Close LAN or leave the world and crossplay stops. Bedrock players' inventories are saved like any other player's, and without the mod the world opens as a normal Java world.
+
+**Support the project.** MultiCrossPlay++ is free and made by one person. If it saved you from renting a server, you can buy me a coffee on [Ko-fi](https://ko-fi.com/Fausti). Every Bedrock update means more testing, and your support keeps it going.
 
 **Found a bug or have an idea?** Open an issue on [GitHub](https://github.com/faustimangoYT/multicrossplay/issues) or visit the [website](https://multicrossplay.netlify.app).
 
